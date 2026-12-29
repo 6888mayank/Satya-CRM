@@ -34,7 +34,8 @@ import {
   Laptop,
   Terminal,
   Trophy,
-  Crown
+  Crown,
+  Award
 } from 'lucide-react';
 
 export default function Sidebar() {
@@ -238,6 +239,44 @@ export default function Sidebar() {
               }`}
             />
             {!isCollapsed && <span>Dashboard</span>}
+          </button>
+
+          <button
+            onClick={() => setActiveView('scorecards')}
+            title={isCollapsed ? 'Scorecards' : undefined}
+            className={`group mt-1 flex w-full items-center gap-3 rounded-xl px-3 py-2 text-xs font-medium transition-all ${
+              activeView === 'scorecards'
+                ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-xs'
+                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-white'
+            }`}
+          >
+            <Award
+              className={`h-4 w-4 shrink-0 transition-transform group-hover:scale-110 ${
+                activeView === 'scorecards' ? 'text-white' : 'text-emerald-500 group-hover:text-emerald-600'
+              }`}
+            />
+            {!isCollapsed && (
+              <div className="flex flex-1 items-center justify-between overflow-hidden">
+                <span className="truncate">
+                  {role === 'TL'
+                    ? 'Team Scorecards'
+                    : role === 'BRANCH_MANAGER'
+                    ? `${currentUser.branch || 'Branch'} Scorecards`
+                    : role === 'SUPER_ADMIN' || role === 'ADMIN' || role === 'RM' || role === 'HR'
+                    ? 'All Scorecards'
+                    : 'My Scorecard'}
+                </span>
+                <span
+                  className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold uppercase ${
+                    activeView === 'scorecards'
+                      ? 'bg-white/20 text-white'
+                      : 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400'
+                  }`}
+                >
+                  Live
+                </span>
+              </div>
+            )}
           </button>
         </div>
 

@@ -11,6 +11,7 @@ import WFHModal from '@/components/modals/WFHModal';
 
 // Views
 import DashboardView from '@/components/views/DashboardView';
+import ScorecardView from '@/components/views/ScorecardView';
 import RMCockpitView from '@/components/views/RMCockpitView';
 import TeamsView from '@/components/views/TeamsView';
 import TLTeamHubView from '@/components/views/TLTeamHubView';
@@ -47,6 +48,8 @@ function CRMApp() {
     switch (activeView) {
       case 'dashboard':
         return <DashboardView />;
+      case 'scorecards':
+        return <ScorecardView />;
       case 'rm-cockpit':
         return <RMCockpitView />;
       case 'tl-team-hub':
