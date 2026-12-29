@@ -124,16 +124,19 @@ export default function DashboardView() {
     .filter((e) => e.department === 'Sales' || e.role === 'BDE' || e.role === 'BDM' || e.role === 'TL')
     .map((sp) => {
       const empLeads = customers.filter(
-        (c) => c.assignedSalespersonId === sp.id || c.assignedSalespersonName?.toLowerCase().includes(sp.name.toLowerCase().split(' ')[0])
+        (c) => c.assignedSalespersonId === sp.id || c.assignedSalespersonName?.toLowerCase() === sp.name.toLowerCase()
       ).length;
       const empBookings = bookings.filter(
-        (b) => b.assignedSalesperson?.toLowerCase().includes(sp.name.toLowerCase().split(' ')[0])
+        (b) => b.assignedSalespersonId === sp.id || b.assignedSalesperson?.toLowerCase() === sp.name.toLowerCase()
       );
       const rev = empBookings.reduce((sum, b) => sum + b.paidAmount, 0);
       const pending = empBookings.reduce((sum, b) => sum + b.pendingAmount, 0);
       const rate = empLeads > 0 ? `${Math.round((empBookings.length / empLeads) * 100)}%` : '0%';
 
       return {
+        id: sp.id,
+        employeeCode: sp.employeeCode,
+        branch: sp.branch,
         name: sp.name,
         leads: empLeads,
         contacted: empLeads,
@@ -391,10 +394,13 @@ export default function DashboardView() {
                     </tr>
                   ) : (
                     salesLeaderboard.map((sp) => (
-                    <tr key={sp.name} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
+                    <tr key={sp.id} className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition">
                       <td className="py-3 flex items-center gap-2.5">
                         <img src={sp.avatar} alt={sp.name} className="h-7 w-7 rounded-full object-cover" />
-                        <span className="font-bold text-slate-900 dark:text-white">{sp.name}</span>
+                        <div className="flex flex-col">
+                          <span className="font-bold text-slate-900 dark:text-white">{sp.name}</span>
+                          <span className="text-[10px] font-mono text-slate-400">{sp.employeeCode}{sp.branch ? ` • ${sp.branch}` : ''}</span>
+                        </div>
                       </td>
                       <td className="py-3 text-center">{sp.leads}</td>
                       <td className="py-3 text-center">{sp.contacted}</td>

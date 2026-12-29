@@ -43,3 +43,5 @@ next-env.d.ts
 
 # local roster seed (contains real employee passwords - run directly in Supabase)
 supabase_seed_roster.sql
+supabase_full_setup.sql
+credentials-local.html
