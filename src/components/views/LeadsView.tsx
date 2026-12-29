@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import { useCRM } from '@/context/crm-context';
 import { formatCurrency, formatDate } from '@/lib/utils';
-import { LeadStatus } from '@/types/crm';
+import { Customer, LeadStatus } from '@/types/crm';
 import {
   Search,
   Filter,
@@ -14,7 +14,9 @@ import {
   Landmark,
   Coins,
   Code2,
-  Award
+  Award,
+  Trash2,
+  AlertTriangle
 } from 'lucide-react';
 
 export default function LeadsView() {
@@ -22,12 +24,16 @@ export default function LeadsView() {
     customers,
     updateCustomerStatus,
     setSelectedCustomer,
-    setIsBookingModalOpen
+    setIsBookingModalOpen,
+    deleteCustomer,
+    currentUser
   } = useCRM();
 
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
   const [categoryFilter, setCategoryFilter] = useState<string>('ALL');
   const [search, setSearch] = useState('');
+  const [leadToDelete, setLeadToDelete] = useState<Customer | null>(null);
+  const canDelete = currentUser.role === 'SUPER_ADMIN';
 
   const filtered = customers.filter((c) => {
     if (statusFilter !== 'ALL' && c.leadStatus !== statusFilter) return false;
@@ -215,15 +221,30 @@ export default function LeadsView() {
                     </td>
 
                     <td className="py-3.5 px-4 text-right">
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          setSelectedCustomer(c);
-                        }}
-                        className="rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-indigo-600 hover:bg-indigo-50 dark:border-slate-700 dark:hover:bg-slate-800"
-                      >
-                        View Profile →
-                      </button>
+                      <div className="inline-flex items-center gap-1.5">
+                        <button
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelectedCustomer(c);
+                          }}
+                          className="rounded-lg border border-slate-200 px-2.5 py-1 text-[11px] font-semibold text-indigo-600 hover:bg-indigo-50 dark:border-slate-700 dark:hover:bg-slate-800 cursor-pointer"
+                        >
+                          View Profile →
+                        </button>
+                        {canDelete && (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setLeadToDelete(c);
+                            }}
+                            title="Permanently Delete Lead / Customer"
+                            className="rounded-lg border border-rose-200 bg-rose-50 p-1.5 text-rose-600 hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-400 cursor-pointer transition"
+                          >
+                            <Trash2 className="h-3.5 w-3.5" />
+                          </button>
+                        )}
+                      </div>
                     </td>
                   </tr>
                 ))
@@ -232,6 +253,48 @@ export default function LeadsView() {
           </table>
         </div>
       </div>
+
+      {/* Permanent Delete Confirmation Modal (Super Admin Only) */}
+      {leadToDelete && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-2xl border border-rose-200 bg-white p-6 shadow-2xl dark:border-rose-900/60 dark:bg-slate-900">
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-600 dark:bg-rose-950 dark:text-rose-400">
+                <AlertTriangle className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                  Permanently Delete Lead / Customer?
+                </h3>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  <strong>{leadToDelete.name}</strong> ({leadToDelete.companyName}) ka poora data —
+                  linked bookings, payments, documents, follow-ups aur tasks samet — <strong>permanently delete</strong> ho jaayega. Yeh action undo nahi hoga.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setLeadToDelete(null)}
+                className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  deleteCustomer(leadToDelete.id);
+                  setLeadToDelete(null);
+                }}
+                className="rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700 shadow-xs cursor-pointer transition"
+              >
+                Delete Permanently
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

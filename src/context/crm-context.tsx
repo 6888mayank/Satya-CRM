@@ -68,6 +68,7 @@ import {
   dbDeleteUser,
   dbInsertEmployee,
   dbDeleteEmployee,
+  dbDeleteCustomer,
   dbInsertTeam,
   dbUpdateTeam,
   dbDeleteTeam,
@@ -184,6 +185,7 @@ interface CRMContextType {
   toggleUserStatus: (userId: string) => void;
   deleteUser: (userId: string) => boolean;
   deleteEmployee: (employeeId: string) => boolean;
+  deleteCustomer: (customerId: string) => boolean;
   addCustomField: (field: Omit<CustomField, 'id'>) => void;
   deleteCustomField: (id: string) => void;
   toggleAutomation: (id: string) => void;
@@ -1359,6 +1361,43 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
     return true;
   };
 
+  const deleteCustomer = (customerId: string): boolean => {
+    if (currentUser.role !== 'SUPER_ADMIN') {
+      alert('Access Denied: Only Super Admin can permanently delete customer data.');
+      return false;
+    }
+
+    const targetCustomer = customers.find((c) => c.id === customerId);
+    if (!targetCustomer) return false;
+
+    const linkedBookingIds = bookings
+      .filter((b) => b.customerId === customerId)
+      .map((b) => b.id);
+
+    setCustomers((prev) => prev.filter((c) => c.id !== customerId));
+    setBookings((prev) => prev.filter((b) => b.customerId !== customerId));
+    if (linkedBookingIds.length > 0) {
+      setPayments((prev) => prev.filter((p) => !linkedBookingIds.includes(p.bookingId)));
+    }
+    setDocuments((prev) => prev.filter((d) => d.customerId !== customerId));
+    setFollowups((prev) => prev.filter((f) => f.customerId !== customerId));
+    setTasks((prev) => prev.filter((t) => t.customerId !== customerId));
+
+    if (selectedCustomer?.id === customerId) {
+      setSelectedCustomer(null);
+    }
+
+    dbDeleteCustomer(customerId, linkedBookingIds);
+    addAuditLog(
+      'Customer Permanently Deleted',
+      'Customers / Leads',
+      customerId,
+      `${currentUser.name} permanently deleted customer "${targetCustomer.name}" (${targetCustomer.companyName}) along with ${linkedBookingIds.length} linked booking(s) and related records.`
+    );
+
+    return true;
+  };
+
   const addCustomField = (field: Omit<CustomField, 'id'>) => {
     const newF: CustomField = {
       ...field,
@@ -1759,6 +1798,7 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
         toggleUserStatus,
         deleteUser,
         deleteEmployee,
+        deleteCustomer,
         addCustomField,
         deleteCustomField,
         toggleAutomation,

@@ -849,6 +849,26 @@ export async function dbDeleteEmployee(id: string) {
   }
 }
 
+export async function dbDeleteCustomer(id: string, bookingIds: string[] = []) {
+  callPostgresApi('customers', 'delete', undefined, id).catch(() => {});
+
+  if (isSupabaseConfigured) {
+    const tasks: PromiseLike<any>[] = [
+      supabase.from('documents').delete().eq('customer_id', id),
+      supabase.from('followups').delete().eq('customer_id', id),
+      supabase.from('tasks').delete().eq('customer_id', id),
+      supabase.from('bookings').delete().eq('customer_id', id),
+      supabase.from('customers').delete().eq('id', id)
+    ];
+
+    if (bookingIds.length > 0) {
+      tasks.unshift(supabase.from('payments').delete().in('booking_id', bookingIds));
+    }
+
+    await Promise.all(tasks);
+  }
+}
+
 export async function dbInsertTeam(team: SalesTeam) {
   const payload = {
     id: team.id,

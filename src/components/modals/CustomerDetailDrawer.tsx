@@ -23,7 +23,8 @@ import {
   Check,
   XCircle,
   FileCheck2,
-  MessageSquare
+  MessageSquare,
+  Trash2
 } from 'lucide-react';
 import { LeadStatus } from '@/types/crm';
 
@@ -41,8 +42,12 @@ export default function CustomerDetailDrawer() {
     addFollowUp,
     completeFollowUp,
     recordPayment,
+    deleteCustomer,
     currentUser
   } = useCRM();
+
+  const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
+  const canDelete = currentUser.role === 'SUPER_ADMIN';
 
   const [activeTab, setActiveTab] = useState<
     'details' | 'requirements' | 'documents' | 'payments' | 'followups' | 'tasks' | 'notes' | 'timeline'
@@ -152,12 +157,25 @@ export default function CustomerDetailDrawer() {
               </div>
             </div>
 
-            <button
-              onClick={() => setSelectedCustomer(null)}
-              className="rounded-lg p-2 text-slate-400 hover:bg-slate-200 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200"
-            >
-              <X className="h-5 w-5" />
-            </button>
+            <div className="flex items-center gap-1.5">
+              {canDelete && (
+                <button
+                  type="button"
+                  onClick={() => setIsDeleteConfirmOpen(true)}
+                  title="Permanently Delete Customer"
+                  className="inline-flex items-center gap-1 rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-[11px] font-bold text-rose-600 hover:bg-rose-100 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-400 cursor-pointer transition"
+                >
+                  <Trash2 className="h-3.5 w-3.5" />
+                  <span>Delete</span>
+                </button>
+              )}
+              <button
+                onClick={() => setSelectedCustomer(null)}
+                className="rounded-lg p-2 text-slate-400 hover:bg-slate-200 hover:text-slate-600 dark:hover:bg-slate-800 dark:hover:text-slate-200 cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
           </div>
 
           {/* KPI Bar */}
@@ -804,6 +822,50 @@ export default function CustomerDetailDrawer() {
           )}
         </div>
       </div>
+
+      {/* Permanent Delete Confirmation Modal (Super Admin Only) */}
+      {isDeleteConfirmOpen && (
+        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs">
+          <div className="w-full max-w-md rounded-2xl border border-rose-200 bg-white p-6 shadow-2xl dark:border-rose-900/60 dark:bg-slate-900">
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-600 dark:bg-rose-950 dark:text-rose-400">
+                <AlertTriangle className="h-5 w-5" />
+              </div>
+              <div>
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                  Permanently Delete Customer?
+                </h3>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                  <strong>{selectedCustomer.name}</strong> ({selectedCustomer.companyName}) aur uske{' '}
+                  {customerBookings.length} booking(s), {customerPayments.length} payment(s),{' '}
+                  {customerDocuments.length} document(s), {customerFollowups.length} follow-up(s) aur{' '}
+                  {customerTasks.length} task(s) <strong>permanently delete</strong> ho jaayenge. Yeh action undo nahi hoga.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => setIsDeleteConfirmOpen(false)}
+                className="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  deleteCustomer(selectedCustomer.id);
+                  setIsDeleteConfirmOpen(false);
+                }}
+                className="rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white hover:bg-rose-700 shadow-xs cursor-pointer transition"
+              >
+                Delete Permanently
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
