@@ -79,30 +79,30 @@ export default function TLTeamHubView() {
     return teams.find((t) => t.id === selectedTeamId) || userTeam || teams[0];
   }, [teams, selectedTeamId, userTeam]);
 
-  // Calculate actual achieved revenue for the active team from its members
+  // Calculate actual achieved revenue for the active team (includes TL's own achieved + members)
   const teamAchieved = useMemo(() => {
     if (!activeTeam) return 0;
     const membersSum = (activeTeam.members || []).reduce(
       (sum, m) => sum + (Number(m.achievedRevenue) || 0),
       0
     );
-    return membersSum > 0 ? membersSum : activeTeam.achievedRevenue || 0;
+    return Math.max(membersSum, Number(activeTeam.achievedRevenue) || 0);
   }, [activeTeam]);
 
-  const teamTarget = activeTeam?.targetRevenue || 1500000;
-  const teamProgressPct = Math.min(100, Math.round((teamAchieved / teamTarget) * 100));
+  const teamTarget = Number(activeTeam?.targetRevenue) || 0;
+  const teamProgressPct = teamTarget > 0 ? Math.min(100, Math.round((teamAchieved / teamTarget) * 100)) : 0;
   const teamGap = Math.max(0, teamTarget - teamAchieved);
 
-  // Computed Leaderboard Ranking for ALL 16 teams
+  // Computed Leaderboard Ranking for all teams
   const rankedTeams = useMemo(() => {
     const list = teams.map((team) => {
       const memberAchieved = (team.members || []).reduce(
         (sum, m) => sum + (Number(m.achievedRevenue) || 0),
         0
       );
-      const achieved = memberAchieved > 0 ? memberAchieved : team.achievedRevenue || 0;
-      const target = team.targetRevenue || 1500000;
-      const pct = Math.round((achieved / target) * 100);
+      const achieved = Math.max(memberAchieved, Number(team.achievedRevenue) || 0);
+      const target = Number(team.targetRevenue) || 0;
+      const pct = target > 0 ? Math.round((achieved / target) * 100) : 0;
       return {
         ...team,
         effectiveAchieved: achieved,
