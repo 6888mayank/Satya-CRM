@@ -44,22 +44,34 @@ export default function ServicesCatalogView() {
   const { setIsBookingModalOpen } = useCRM();
 
   const [activeSector, setActiveSector] = useState<'ALL' | CatalogSector>('ALL');
+  const [statusFilter, setStatusFilter] = useState<'ALL' | 'ACTIVE' | 'ARCHIVED'>('ALL');
   const [search, setSearch] = useState('');
   const [showWithGst, setShowWithGst] = useState(false);
   const [sortBy, setSortBy] = useState<'sector' | 'price-asc' | 'price-desc' | 'name'>('sector');
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
+  const activeCount = useMemo(
+    () => SATYA_SERVICE_CATALOG.filter((s) => !s.archived).length,
+    []
+  );
+  const archivedCount = SATYA_SERVICE_CATALOG.length - activeCount;
+
   const sectorCounts = useMemo(() => {
-    const map: Record<string, number> = { ALL: SATYA_SERVICE_CATALOG.length };
+    const base = SATYA_SERVICE_CATALOG.filter((s) =>
+      statusFilter === 'ACTIVE' ? !s.archived : statusFilter === 'ARCHIVED' ? s.archived : true
+    );
+    const map: Record<string, number> = { ALL: base.length };
     CATALOG_SECTORS.forEach((sec) => {
-      map[sec.id] = SATYA_SERVICE_CATALOG.filter((s) => s.sector === sec.id).length;
+      map[sec.id] = base.filter((s) => s.sector === sec.id).length;
     });
     return map;
-  }, []);
+  }, [statusFilter]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     const list = SATYA_SERVICE_CATALOG.filter((s) => {
+      if (statusFilter === 'ACTIVE' && s.archived) return false;
+      if (statusFilter === 'ARCHIVED' && !s.archived) return false;
       if (activeSector !== 'ALL' && s.sector !== activeSector) return false;
       if (!q) return true;
       return (
@@ -73,7 +85,7 @@ export default function ServicesCatalogView() {
     else if (sortBy === 'price-desc') list.sort((a, b) => b.minPrice - a.minPrice);
     else if (sortBy === 'name') list.sort((a, b) => a.name.localeCompare(b.name));
     return list;
-  }, [activeSector, search, sortBy]);
+  }, [activeSector, statusFilter, search, sortBy]);
 
   const handleCopyQuote = (name: string, price: number, gstRate: number, id: string) => {
     const gstAmt = gstRate > 0 ? Math.round((price * gstRate) / 100) : 0;
@@ -124,7 +136,7 @@ export default function ServicesCatalogView() {
             Services &amp; Sectors Catalog ({SATYA_SERVICE_CATALOG.length})
           </h1>
           <p className="mt-1 text-xs text-indigo-200">
-            Official active services rate card across Funding, Loan, Digital, CA, Certificate &amp; Report sectors.
+            Complete master rate card — {activeCount} active + {archivedCount} archived services across 6 sectors.
           </p>
         </div>
 
@@ -191,6 +203,16 @@ export default function ServicesCatalogView() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value as any)}
+            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
+          >
+            <option value="ALL">All ({SATYA_SERVICE_CATALOG.length})</option>
+            <option value="ACTIVE">Active ({activeCount})</option>
+            <option value="ARCHIVED">Archived ({archivedCount})</option>
+          </select>
+
           <label className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 cursor-pointer">
             <input
               type="checkbox"
@@ -253,7 +275,14 @@ export default function ServicesCatalogView() {
                       className="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition"
                     >
                       <td className="py-3 px-4 font-bold text-slate-900 dark:text-white">
-                        {s.name}
+                        <div className="flex flex-wrap items-center gap-1.5">
+                          <span>{s.name}</span>
+                          {s.archived && (
+                            <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[9px] font-bold uppercase text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                              Archived
+                            </span>
+                          )}
+                        </div>
                       </td>
                       <td className="py-3 px-3">
                         <span

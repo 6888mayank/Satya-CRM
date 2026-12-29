@@ -11,6 +11,7 @@ export interface CatalogService {
   minPrice: number;
   gstRate: number; // 18 or 0
   taxLabel: string;
+  archived: boolean;
 }
 
 export const CATALOG_SECTORS: Array<{
@@ -43,7 +44,8 @@ function svc(
   sector: CatalogSector,
   minPrice: number,
   gstRate: number,
-  description: string
+  description: string,
+  archived = false
 ): CatalogService {
   return {
     id,
@@ -54,6 +56,7 @@ function svc(
     minPrice,
     gstRate,
     taxLabel: gstRate > 0 ? `${gstRate}% GST` : 'No GST / Check',
+    archived,
   };
 }
 
@@ -200,7 +203,7 @@ export const SATYA_SERVICE_CATALOG: CatalogService[] = [
   svc('l-011', 'STEP', 'Loan', 5000, 0, 'Up to ₹3 Cr (existing) / ₹2 Cr (new) working capital term loan'),
   svc('l-012', 'SWIFT', 'Loan', 5000, 0, 'Overdraft facility up to ₹3 Cr for MSME working capital'),
   svc('l-013', 'AHIDF', 'Loan', 5000, 18, 'Animal Husbandry Infrastructure Development Fund'),
-  svc('l-014', 'PMFME Scheme', 'Loan', 10000, 18, '35% credit-linked subsidy up to ₹10L for food processing units'),
+  svc('l-014', 'PMFME – Pradhan Mantri Formalisation of Micro Food Processing Enterprises Scheme', 'Loan', 10000, 18, 'MoFPI credit-linked capital subsidy: 35% up to ₹10L per unit (min 10% beneficiary contribution). Focus: fruits/veg, dairy, cereals, spices, bakery, meat/poultry, fish, honey, oil, RTE/RTC, pickles/papad, coconut. Includes DPR, projections & filing. Fee: ₹10,000 + GST (back-end subsidy).'),
   svc('l-015', 'NAIFF', 'Loan', 25000, 18, 'National Agriculture Infrastructure Financing Facility'),
   svc('l-016', 'Debt Fund Assistance', 'Loan', 5000, 18, 'Loan Service'),
   svc('l-017', 'PMEGP', 'Loan', 15000, 0, 'Mfg up to ₹50L, Service up to ₹20L; 15%–35% subsidy'),
@@ -219,9 +222,9 @@ export const SATYA_SERVICE_CATALOG: CatalogService[] = [
   svc('d-005', 'Informative Website Development (10 Page - Standard)', 'Digital', 19999, 18, 'Complete business website with CMS, SEO-ready structure'),
   svc('d-006', 'Informative Website Development (10 Page - Advanced)', 'Digital', 40000, 18, 'CMS-based website, enquiry forms, advanced layout'),
   svc('d-007', 'Landing Page / Website Development', 'Digital', 10000, 18, 'Digital Marketing Service'),
-  svc('d-008', 'Ecommerce Website Development (Upto 25 Products)', 'Digital', 50000, 18, '25 products, domain, SEO, payment & shipping integration'),
-  svc('d-009', 'Ecommerce Website Development (Upto 75 Products)', 'Digital', 65000, 18, '75 products, 3 emails, on-page SEO, analytics & maps'),
-  svc('d-010', 'Ecommerce Website Development (Upto 150 Products)', 'Digital', 175000, 18, 'Android + iOS app, 150 products, multi-currency & push alerts'),
+  svc('d-008', 'Ecommerce Website Development (Upto 25 Products)', 'Digital', 50000, 18, 'Ecommerce website, up to 25 products uploaded, basic SEO, free domain (1st yr), WhatsApp chat, speed optimization, Search Console, contact form, favicon, redirection, training, payment & shipping gateway integration'),
+  svc('d-009', 'Ecommerce Website Development (Upto 75 Products)', 'Digital', 65000, 18, 'All Plan 1 features + custom brand web store, up to 75 products, 3 professional emails, on-page SEO, Google Analytics, Google Maps embed, standard custom features & advanced redirection'),
+  svc('d-010', 'Ecommerce Website Development (Upto 150 Products)', 'Digital', 175000, 18, 'All Plan 2 features + Android App, iOS App, up to 150 products, optional AI Chatbot, multi-currency, app inventory sync, custom branding, push notifications, app store publishing, advanced SEO & training'),
   svc('d-011', 'Web App Development', 'Digital', 25000, 18, 'Customized Web App'),
   svc('d-012', 'SaaS App', 'Digital', 10000, 18, 'Custom SaaS application development'),
   svc('d-013', 'API Integration', 'Digital', 500, 18, 'Custom API, webhooks & connector integrations'),
@@ -261,8 +264,8 @@ export const SATYA_SERVICE_CATALOG: CatalogService[] = [
   svc('d-047', 'Meta Advertisement Management', 'Digital', 10000, 18, 'Digital Marketing Service'),
   svc('d-048', 'Meta Ads Budget', 'Digital', 7000, 18, 'Digital Marketing Service'),
   svc('d-049', 'Google Ads + Meta ADS', 'Digital', 15000, 18, 'Combined paid ads management'),
-  svc('d-050', 'SEO Services - Plan A (10 Keywords)', 'Digital', 25000, 18, 'Audit, on-page SEO (10), article/PR & submissions'),
-  svc('d-051', 'SEO Services - Plan B (20 Keywords)', 'Digital', 35000, 18, 'Audit, on-page SEO (20), 2 articles, PR & blog posting'),
+  svc('d-050', 'SEO Services - Plan A (10 Keywords)', 'Digital', 25000, 18, 'SEO analysis, action plan, keyword/competitor research, sitemap, Search Console, Analytics; On-page (10 meta tags, robots.txt, image alt, H-tags, internal links, URL mapping); Content (1 article, 1 PR, 5 image, 2 PDF, 2 video, 1 classified submission)'),
+  svc('d-051', 'SEO Services - Plan B (20 Keywords)', 'Digital', 35000, 18, 'Full SEO audit, keyword/competitor research, sitemap, Search Console, Analytics; On-page (20 meta tags, robots.txt, alt tags, 5 new pages); Content (2 articles, 2 PR, 1 infographic, 10 image, 3 PDF, 3 video, 2 classified, blog writing/posting/commenting)'),
   svc('d-052', 'GMB - Google My Business', 'Digital', 5000, 18, 'Monthly profile optimization, weekly posts & insights'),
   svc('d-053', 'Directory Listing', 'Digital', 5000, 18, 'Business directory listing'),
   svc('d-054', 'Whatsapp Marketing - Broadcast Foundation', 'Digital', 8000, 18, 'Official API, 3 creatives & basic reply automation (+ ₹8K setup)'),
@@ -281,12 +284,12 @@ export const SATYA_SERVICE_CATALOG: CatalogService[] = [
   svc('d-067', 'Brochure', 'Digital', 10000, 18, 'Digital brochure design'),
   svc('d-068', 'Post - Static', 'Digital', 500, 18, 'Single social media static post'),
   svc('d-069', 'Reels Editing', 'Digital', 1500, 18, 'Editing only (video clips provided by client)'),
-  svc('d-070', 'Startup Business Package 1 - 25K', 'Digital', 24999, 18, 'Logo, stationery, 12 posts, 2 reels, 1-page WP site + hosting'),
-  svc('d-071', 'Startup Business Package 2 - 50K', 'Digital', 49999, 18, 'Logo, stationery, 30 posts, 4 reels, 5-7p site + hosting'),
-  svc('d-072', '₹30K New Business Digital Starter', 'Digital', 30000, 18, 'Brand Launch Kit promotional bundle'),
+  svc('d-070', 'Startup Business Package 1 - 25K', 'Digital', 24999, 18, 'Logo (3 concepts), business card, letterhead, envelope, 12 social posts, captions & hashtags, 2 reels, 1-page responsive WordPress site, 1-yr domain & shared hosting, free SSL & 3 months free maintenance'),
+  svc('d-071', 'Startup Business Package 2 - 50K', 'Digital', 49999, 18, 'Logo (5 concepts), business card, letterhead, envelope, 30 social posts, captions & hashtags, 4 reels, 5–7 page WordPress site, 1-yr domain & shared hosting, business email, free SSL & 6 months free maintenance'),
+  svc('d-072', '₹30K New Business Digital Starter', 'Digital', 30000, 18, 'Brand Launch Kit: Spend ₹30,000 on Logo, Visiting Card, Letterhead, Envelope, Company Profile, Mood boards, Communication & Brand Guidelines — get ₹11,500 worth services free.'),
   svc('d-073', 'Website + Google Presence', 'Digital', 8000, 18, 'Eligible website bundle offer'),
-  svc('d-074', 'Website + SEO Launch Offer', 'Digital', 12000, 18, 'Website + discounted 3-month SEO launch offer'),
-  svc('d-075', 'Marketplace Expansion Offer', 'Digital', 7500, 18, 'Marketplace setup & product listing bundle'),
+  svc('d-074', 'Website + SEO Launch Offer', 'Digital', 12000, 18, 'Instant saving ₹18,000 on 4–5 page / e-commerce / custom e-commerce websites. SEO: Month 1 at 80% off (₹3,000), Month 2–3 at 20% off (₹12,000).'),
+  svc('d-075', 'Marketplace Expansion Offer', 'Digital', 7500, 18, 'Pay for 3 marketplaces, get 5 (2 free) with up to 10 product listings/marketplace. Normal value ₹87,500 (₹2,500 setup + ₹1,500/SKU × 10). Effective saving 40%.'),
 
   // ======================== CA & COMPLIANCE (39) ========================
   svc('ca-001', 'ISO 9001 - 1 year (without IAF)', 'CA', 999, 18, 'ISO 9001 certification without IAF'),
@@ -396,4 +399,46 @@ export const SATYA_SERVICE_CATALOG: CatalogService[] = [
   svc('r-008', 'Proof Of Concept', 'Report', 10000, 18, 'Digital Proof of Concept report'),
   svc('r-009', 'DPR (Report)', 'Report', 5000, 18, 'Detailed Project Report'),
   svc('r-010', 'CMA Report', 'Report', 1000, 18, 'Credit Monitoring Arrangement report'),
+
+  // ======================== MISSING ACTIVE / DISCONTINUED / DUPLICATE (4) ========================
+  svc('f-123', 'SSS', 'Funding', 5000, 18, 'Funding Service', false),
+  svc('f-124', 'ACT Grant (Discontinued)', 'Funding', 5000, 18, 'Service now discontinued', false),
+  svc('d-076', 'Social Media Management (Silver-1 Month - Alt)', 'Digital', 18999, 18, '15 Posts + 1 Reel (Edit Based)', false),
+  svc('r-011', 'Proof Of Concern', 'Report', 10000, 18, 'Digital Report Service', false),
+
+  // ======================== ARCHIVED SERVICES (34, archive = TRUE) ========================
+  svc('arc-001', 'Osv Global Fellowship 2026', 'Funding', 5000, 18, 'Funding Service', true),
+  svc('arc-002', 'APEDA RCMC', 'CA', 0, 0, 'Export incentives, market access', true),
+  svc('arc-003', 'Ad Code Registration', 'CA', 15000, 0, 'Enables customs clearance for exports/imports', true),
+  svc('arc-004', 'Niti Aayog (Archived)', 'CA', 5000, 18, 'Archived duplicate entry', true),
+  svc('arc-005', 'IEC Code', 'CA', 10000, 18, 'CA Service', true),
+  svc('arc-006', 'AGMARK/Ayush Mark', 'Certificate', 0, 0, 'Govt quality recognition & trust', true),
+  svc('arc-007', 'Ghumasta (Shop Act)', 'CA', 1500, 0, 'Legal operation of shop/business, compliance with labour laws', true),
+  svc('arc-008', 'ELEVATE KARNATAKA', 'Funding', 10000, 18, 'Archived funding scheme', true),
+  svc('arc-009', 'WPC Approval (ETA)', 'Certificate', 0, 0, 'Legal sale of wireless products in India', true),
+  svc('arc-010', 'E - ANUDAN (Archived)', 'CA', 5000, 18, 'Archived duplicate entry', true),
+  svc('arc-011', 'Elevate Minority (KA)', 'Funding', 10000, 18, 'Archived funding scheme', true),
+  svc('arc-012', 'PMFME (Archived)', 'Loan', 4999, 18, 'Archived loan entry', true),
+  svc('arc-013', 'Trademark Search', 'CA', 50, 0, 'Avoids brand conflicts, risk reduction', true),
+  svc('arc-014', 'Professional Tax (PTR/PTEC)', 'CA', 5500, 0, 'Legal compliance for employers & professionals', true),
+  svc('arc-015', 'Elevate Nxt (KA)', 'Funding', 10000, 18, 'Archived funding scheme', true),
+  svc('arc-016', 'NAAC (Colleges)', 'Certificate', 0, 0, 'Institutional ranking & credibility', true),
+  svc('arc-017', 'GST Reactivation (Revocation)', 'CA', 4500, 0, 'Restores cancelled GST registration', true),
+  svc('arc-018', 'Udhyam Certificate', 'Certificate', 10000, 18, 'Certificate Service', true),
+  svc('arc-019', 'NABH (Hospitals)', 'Certificate', 0, 0, 'National healthcare quality accreditation', true),
+  svc('arc-020', 'Act Grant (Archived)', 'Funding', 10000, 18, 'Funding Service', true),
+  svc('arc-021', '100 x VC', 'Funding', 10000, 18, 'Funding Service', true),
+  svc('arc-022', 'OSV Fellowship', 'Funding', 5000, 18, 'Funding Service', true),
+  svc('arc-023', 'NABL (Labs)', 'Certificate', 0, 0, 'Laboratory credibility & recognition', true),
+  svc('arc-024', 'Partnership Firm', 'CA', 12000, 0, 'Easy setup, low compliance', true),
+  svc('arc-025', 'AAA Audit/5S Implementation', 'Certificate', 250, 0, 'Operational efficiency & quality culture', true),
+  svc('arc-026', 'Comprehensive Report (Archived)', 'Report', 15000, 18, 'CFO-level financial analysis (Credorbit × Satya Support)', true),
+  svc('arc-027', 'Stand-Up India Scheme', 'Funding', 5000, 18, 'Funding Service', true),
+  svc('arc-028', 'HCL Tech Grant', 'Funding', 5000, 18, 'Funding Service', true),
+  svc('arc-029', 'Test Automation Service', 'Funding', 5000, 0, 'Archived service', true),
+  svc('arc-030', 'Well-Known Trademark', 'CA', 0, 0, 'Highest brand protection, nationwide rights', true),
+  svc('arc-031', 'Nidhi Company', 'CA', 0, 0, 'Promotes savings among members', true),
+  svc('arc-032', 'Trademark Class Finder', 'CA', 10000, 0, 'Correct class selection for filing', true),
+  svc('arc-033', 'GST Cancellation (Surrender)', 'CA', 4500, 0, 'Proper closure of GST registration', true),
+  svc('arc-034', 'Barcode (GS1)', 'Certificate', 0, 0, 'Product traceability, retail acceptance', true),
 ];

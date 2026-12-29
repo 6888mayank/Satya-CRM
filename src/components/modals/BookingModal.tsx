@@ -70,6 +70,7 @@ export default function BookingModal() {
 
   // Step 1: Real Satya Catalog selection
   const [activeSector, setActiveSector] = useState<'ALL' | CatalogSector>('ALL');
+  const [showArchived, setShowArchived] = useState(false);
   const [serviceSearch, setServiceSearch] = useState('');
   const [selectedServiceIds, setSelectedServiceIds] = useState<string[]>([]);
   const [customPrices, setCustomPrices] = useState<Record<string, number>>({});
@@ -145,17 +146,26 @@ export default function BookingModal() {
     return Array.from(new Set(selectedServices.map((s) => s.sector)));
   }, [selectedServices]);
 
+  const archivedCount = useMemo(
+    () => SATYA_SERVICE_CATALOG.filter((s) => s.archived).length,
+    []
+  );
+
   const sectorCounts = useMemo(() => {
-    const counts: Record<string, number> = { ALL: SATYA_SERVICE_CATALOG.length };
+    const base = showArchived
+      ? SATYA_SERVICE_CATALOG
+      : SATYA_SERVICE_CATALOG.filter((s) => !s.archived);
+    const counts: Record<string, number> = { ALL: base.length };
     CATALOG_SECTORS.forEach((sec) => {
-      counts[sec.id] = SATYA_SERVICE_CATALOG.filter((s) => s.sector === sec.id).length;
+      counts[sec.id] = base.filter((s) => s.sector === sec.id).length;
     });
     return counts;
-  }, []);
+  }, [showArchived]);
 
   const filteredCatalog = useMemo(() => {
     const q = serviceSearch.trim().toLowerCase();
     return SATYA_SERVICE_CATALOG.filter((s) => {
+      if (!showArchived && s.archived) return false;
       if (activeSector !== 'ALL' && s.sector !== activeSector) return false;
       if (!q) return true;
       return (
@@ -164,7 +174,7 @@ export default function BookingModal() {
         s.description.toLowerCase().includes(q)
       );
     });
-  }, [activeSector, serviceSearch]);
+  }, [activeSector, serviceSearch, showArchived]);
 
   const pricing = useMemo(() => {
     let subtotal = 0;
@@ -360,7 +370,7 @@ export default function BookingModal() {
                 Satya Official Booking Form
               </span>
               <span className="text-[11px] text-slate-400">
-                {SATYA_SERVICE_CATALOG.length} Active Services • 6 Sectors
+                {SATYA_SERVICE_CATALOG.length} Total Services • 6 Sectors
               </span>
             </div>
             <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mt-0.5">
@@ -464,16 +474,27 @@ export default function BookingModal() {
                   })}
                 </div>
 
-                {/* Search Box */}
-                <div className="relative">
-                  <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-                  <input
-                    type="text"
-                    value={serviceSearch}
-                    onChange={(e) => setServiceSearch(e.target.value)}
-                    placeholder="Search service (e.g. Mudra, PMEGP, ISO 9001, Ecommerce, DPR, Valuation, Trademark...)"
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 py-2.5 text-xs text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-hidden dark:border-slate-700 dark:bg-slate-800 dark:text-white"
-                  />
+                {/* Search Box + Archived Toggle */}
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <div className="relative flex-1">
+                    <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                    <input
+                      type="text"
+                      value={serviceSearch}
+                      onChange={(e) => setServiceSearch(e.target.value)}
+                      placeholder="Search service (e.g. Mudra, PMEGP, ISO 9001, Ecommerce, DPR, Valuation, Trademark...)"
+                      className="w-full rounded-xl border border-slate-200 bg-slate-50 pl-10 pr-4 py-2.5 text-xs text-slate-900 focus:border-indigo-500 focus:bg-white focus:outline-hidden dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                    />
+                  </div>
+                  <label className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 cursor-pointer shrink-0">
+                    <input
+                      type="checkbox"
+                      checked={showArchived}
+                      onChange={(e) => setShowArchived(e.target.checked)}
+                      className="h-3.5 w-3.5 rounded text-indigo-600"
+                    />
+                    <span>Include Archived ({archivedCount})</span>
+                  </label>
                 </div>
 
                 {/* Service Cards Grid */}
@@ -497,11 +518,18 @@ export default function BookingModal() {
                           }`}
                         >
                           <div className="flex items-start justify-between gap-2 w-full">
-                            <span
-                              className={`inline-block rounded-md border px-1.5 py-0.5 text-[9px] font-bold uppercase ${SECTOR_BADGE[srv.sector]}`}
-                            >
-                              {srv.sector}
-                            </span>
+                            <div className="flex items-center gap-1">
+                              <span
+                                className={`inline-block rounded-md border px-1.5 py-0.5 text-[9px] font-bold uppercase ${SECTOR_BADGE[srv.sector]}`}
+                              >
+                                {srv.sector}
+                              </span>
+                              {srv.archived && (
+                                <span className="inline-block rounded-md bg-amber-100 px-1.5 py-0.5 text-[8px] font-bold uppercase text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                                  Archived
+                                </span>
+                              )}
+                            </div>
                             <span
                               className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border ${
                                 isPicked
