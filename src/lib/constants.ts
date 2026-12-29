@@ -1,81 +1,23 @@
-export const SERVICE_CATEGORIES = [
-  {
-    id: 'GOVERNMENT_SCHEMES',
-    name: 'Government Schemes',
-    description: 'PMEGP, MUDRA, Startup India, Stand Up India, MSME & State subsidies',
-    icon: 'Landmark',
-    accentColor: 'indigo',
-    services: [
-      'PMEGP Scheme Assistance',
-      'MUDRA Loan Scheme (Shishu, Kishore, Tarun)',
-      'Startup India Seed Fund Scheme (SISFS)',
-      'MSME Credit Guarantee Scheme (CGTMSE)',
-      'PM Vishwakarma Scheme',
-      'Stand-Up India Scheme',
-      'State Government Industrial Subsidies',
-      'Central Government Capital Subsidies',
-      'ZED Certification & Subsidy',
-      'Other Government Scheme',
-    ],
-  },
-  {
-    id: 'GOVERNMENT_GRANTS',
-    name: 'Government Grants',
-    description: 'Non-repayable funding, innovation grants, technology adoption grants',
-    icon: 'Award',
-    accentColor: 'emerald',
-    services: [
-      'Business Grant Assistance',
-      'Startup Innovation Grant',
-      'BIRAC / Biotech Grant',
-      'Technology Development Board (TDB) Grant',
-      'Export Promotion Capital Goods (EPCG) Grant',
-      'R&D and Commercialization Grant',
-      'State Startup Grant',
-      'Subsidy Reimbursement Filing',
-      'Other Government Grant',
-    ],
-  },
-  {
-    id: 'BUSINESS_LOANS',
-    name: 'Business Loans',
-    description: 'Secured & unsecured business credit, working capital, machinery financing',
-    icon: 'Coins',
-    accentColor: 'amber',
-    services: [
-      'MSME Business Loan (Collateral-free)',
-      'Working Capital Loan / Cash Credit (CC/OD)',
-      'Term Loan for Factory / Expansion',
-      'Machinery & Equipment Financing',
-      'Startup / Early Stage Business Loan',
-      'Commercial Property Loan / LAP',
-      'Invoice / Bill Discounting',
-      'Export Credit Facility',
-      'Other Business Loan',
-    ],
-  },
-  {
-    id: 'IT_SERVICES',
-    name: 'IT / Technology Services',
-    description: 'Enterprise portals, custom software, SaaS, mobile apps, AI automation',
-    icon: 'Code2',
-    accentColor: 'sky',
-    services: [
-      'Corporate Website Development',
-      'Custom Web Application Development',
-      'Mobile App Development (iOS & Android)',
-      'Custom CRM / ERP Development',
-      'Custom Software Development',
-      'AI / Machine Learning Automation',
-      'AI Chatbot & Voicebot Solutions',
-      'Digital Marketing & Lead Generation',
-      'Search Engine Optimization (SEO)',
-      'E-commerce Portal Development',
-      'Cloud Architecture & Maintenance Support',
-      'API & Third-party Integrations',
-    ],
-  },
-] as const;
+import { SATYA_SERVICE_CATALOG, CATALOG_SECTORS } from './service-catalog';
+
+const SECTOR_ICON_MAP: Record<string, string> = {
+  Funding: 'Award',
+  Loan: 'Coins',
+  Digital: 'Code2',
+  CA: 'Landmark',
+  Certificate: 'ShieldCheck',
+  Report: 'FileText',
+};
+
+export const SERVICE_CATEGORIES = CATALOG_SECTORS.map((sec) => ({
+  id: sec.id,
+  crmCategory: sec.crmCategory,
+  name: sec.label,
+  description: sec.description,
+  icon: SECTOR_ICON_MAP[sec.id] || 'Award',
+  accentColor: sec.accent,
+  services: SATYA_SERVICE_CATALOG.filter((s) => s.sector === sec.id).map((s) => s.name),
+}));
 
 export const INDIAN_STATES = [
   'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 'Bihar', 'Chhattisgarh',

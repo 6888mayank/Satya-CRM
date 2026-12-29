@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { useCRM } from '@/context/crm-context';
+import { SATYA_SERVICE_CATALOG } from '@/lib/service-catalog';
 import {
   LayoutDashboard,
   UserCheck,
@@ -85,6 +86,7 @@ export default function Sidebar() {
     { id: 'leads', label: 'Leads', icon: UserCheck },
     { id: 'customers', label: 'Customers', icon: Users2 },
     { id: 'bookings', label: 'Bookings', icon: BookmarkCheck, badge: 'Key' },
+    { id: 'services-catalog', label: 'Services Catalog', icon: Layers, badge: `${SATYA_SERVICE_CATALOG.length}` },
     { id: 'teams', label: 'Teams & Hierarchy', icon: Network, badge: `${teams.length} Teams` },
     { id: 'followups', label: 'Follow-ups', icon: PhoneCall },
     { id: 'tasks', label: 'Tasks', icon: CheckSquare },
