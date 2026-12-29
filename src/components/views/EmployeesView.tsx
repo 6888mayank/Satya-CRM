@@ -33,6 +33,7 @@ export default function EmployeesView() {
 
   const canManage =
     currentUser.role === 'SUPER_ADMIN' ||
+    currentUser.role === 'ADMIN' ||
     currentUser.role === 'RM' ||
     currentUser.role === 'HR';
 

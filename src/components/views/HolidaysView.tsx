@@ -56,8 +56,8 @@ export default function HolidaysView() {
   const [searchQuery, setSearchQuery] = useState('');
   const [typeFilter, setTypeFilter] = useState<'All' | Holiday['type']>('All');
 
-  // HR Permission check: HR or Super Admin
-  const isHR = currentUser.role === 'HR' || currentUser.role === 'SUPER_ADMIN';
+  // HR Permission check: HR, Admin, or Super Admin
+  const isHR = currentUser.role === 'HR' || currentUser.role === 'ADMIN' || currentUser.role === 'SUPER_ADMIN';
 
   const calculateDayName = (dateStr: string) => {
     if (!dateStr) return '';

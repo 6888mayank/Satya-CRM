@@ -66,7 +66,7 @@ export default function TLTeamHubView() {
 
   // Leaderboard filters & sorting
   const [leaderboardSearch, setLeaderboardSearch] = useState('');
-  const [leaderboardBranch, setLeaderboardBranch] = useState<'ALL' | 'ND1' | 'ND2'>('ALL');
+  const [leaderboardBranch, setLeaderboardBranch] = useState<'ALL' | 'ND802' | 'ND804'>('ALL');
   const [sortBy, setSortBy] = useState<'rank' | 'revenue-desc' | 'percent-desc' | 'revenue-asc'>('rank');
 
   // Member target editing modal state
@@ -324,7 +324,7 @@ export default function TLTeamHubView() {
           }`}
         >
           <Trophy className="h-4 w-4 text-amber-300" />
-          <span>All 16 Teams Leaderboard (Aage vs Peeche)</span>
+          <span>All {teams.length} Teams Leaderboard (Aage vs Peeche)</span>
           <span className="rounded-full bg-white/20 px-1.5 py-0.2 text-[10px] font-extrabold">
             Rank #{userTeamRanked?.rank || 1}
           </span>
@@ -411,7 +411,7 @@ export default function TLTeamHubView() {
                   Rank #{userTeamRanked?.rank || 1}
                 </span>
                 <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
-                  of 16 Teams
+                  of {teams.length} Teams
                 </span>
               </div>
               <p className="mt-1 text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -724,15 +724,15 @@ export default function TLTeamHubView() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              {/* Branch Filter (ND1 & ND2) */}
+              {/* Branch Filter (ND802 & ND804) */}
               <select
                 value={leaderboardBranch}
                 onChange={(e) => setLeaderboardBranch(e.target.value as any)}
                 className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
               >
-                <option value="ALL">All Branches (ND1 &amp; ND2)</option>
-                <option value="ND1">Branch ND1</option>
-                <option value="ND2">Branch ND2</option>
+                <option value="ALL">All Branches (ND802 &amp; ND804)</option>
+                <option value="ND802">Branch ND802 (Pushkar Sir)</option>
+                <option value="ND804">Branch ND804 (Parth Sir)</option>
               </select>
 
               {/* Sort By */}

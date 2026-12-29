@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local roster seed (contains real employee passwords - run directly in Supabase)
+supabase_seed_roster.sql

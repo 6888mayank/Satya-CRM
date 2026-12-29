@@ -51,7 +51,7 @@ export default function UserManagementView() {
   const [newDepartment, setNewDepartment] = useState<UserProfile['department']>('Sales');
   const [newDesignation, setNewDesignation] = useState('');
   const [newRole, setNewRole] = useState<UserRole>('BDE');
-  const [newBranch, setNewBranch] = useState<'ND1' | 'ND2'>('ND1');
+  const [newBranch, setNewBranch] = useState<'ND802' | 'ND804' | 'ND802 & ND804'>('ND802');
   const [newPassword, setNewPassword] = useState('');
   const [createUserError, setCreateUserError] = useState<string | null>(null);
 
@@ -63,15 +63,16 @@ export default function UserManagementView() {
   const [editDesignation, setEditDesignation] = useState('');
   const [editDepartment, setEditDepartment] = useState<UserProfile['department']>('Sales');
   const [editRole, setEditRole] = useState<UserRole>('BDE');
-  const [editBranch, setEditBranch] = useState<'ND1' | 'ND2'>('ND1');
+  const [editBranch, setEditBranch] = useState<'ND802' | 'ND804' | 'ND802 & ND804'>('ND802');
   const [editStatus, setEditStatus] = useState<'Active' | 'Inactive'>('Active');
   const [editPassword, setEditPassword] = useState('');
   const [editSuccessMsg, setEditSuccessMsg] = useState(false);
   const [editUserError, setEditUserError] = useState<string | null>(null);
 
-  // Authorization check: Super Admin, RM, HR, and Tech can access
+  // Authorization check: Super Admin, Admin, RM, HR, and Tech can access
   const isAuthorized =
     currentUser.role === 'SUPER_ADMIN' ||
+    currentUser.role === 'ADMIN' ||
     currentUser.role === 'RM' ||
     currentUser.role === 'HR' ||
     currentUser.role === 'TECH';
@@ -112,7 +113,9 @@ export default function UserManagementView() {
     setEditDesignation(u.designation);
     setEditDepartment(u.department);
     setEditRole(u.role);
-    setEditBranch(u.branch === 'ND2' ? 'ND2' : 'ND1');
+    setEditBranch(
+      u.branch === 'ND804' ? 'ND804' : u.branch === 'ND802 & ND804' ? 'ND802 & ND804' : 'ND802'
+    );
     setEditStatus(u.status);
     setEditPassword(u.password || '');
     setEditSuccessMsg(false);
@@ -208,6 +211,7 @@ export default function UserManagementView() {
 
   const rolesList: UserRole[] = [
     'SUPER_ADMIN',
+    'ADMIN',
     'RM',
     'BRANCH_MANAGER',
     'TL',
@@ -361,7 +365,7 @@ export default function UserManagementView() {
 
                         <td className="py-3.5 px-3 text-center">
                           <span className="rounded-md bg-indigo-50 border border-indigo-200 px-2 py-0.5 text-[11px] font-black text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 dark:border-indigo-800">
-                            {u.branch || 'ND1'}
+                            {u.branch || 'ND802 & ND804'}
                           </span>
                         </td>
 
@@ -375,6 +379,8 @@ export default function UserManagementView() {
                             className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${
                               u.role === 'SUPER_ADMIN'
                                 ? 'bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300'
+                                : u.role === 'ADMIN'
+                                ? 'bg-fuchsia-100 text-fuchsia-700 dark:bg-fuchsia-950 dark:text-fuchsia-300'
                                 : u.role === 'HR'
                                 ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
                                 : u.role === 'TECH'
@@ -564,6 +570,7 @@ export default function UserManagementView() {
                     className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 p-2 text-xs dark:border-slate-700 dark:bg-slate-800"
                   >
                     <option value="Sales">Sales</option>
+                    <option value="ADMIN">ADMIN (Admin Executive)</option>
                     <option value="HR">HR</option>
                     <option value="Tech">Tech</option>
                     <option value="Executive">Executive</option>
@@ -579,8 +586,9 @@ export default function UserManagementView() {
                     onChange={(e) => setNewBranch(e.target.value as any)}
                     className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 p-2 text-xs font-bold text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                   >
-                    <option value="ND1">Branch ND1</option>
-                    <option value="ND2">Branch ND2</option>
+                    <option value="ND802">Branch ND802 (Pushkar Sir)</option>
+                    <option value="ND804">Branch ND804 (Parth Sir)</option>
+                    <option value="ND802 & ND804">Both Branches (ND802 &amp; ND804)</option>
                   </select>
                 </div>
               </div>
@@ -609,6 +617,7 @@ export default function UserManagementView() {
                     <option value="TL">TL (Team Lead - Sales)</option>
                     <option value="BRANCH_MANAGER">BRANCH MANAGER</option>
                     <option value="RM">RM (Regional Manager)</option>
+                    <option value="ADMIN">ADMIN (Admin Executive)</option>
                     <option value="HR">HR</option>
                     <option value="TECH">TECH</option>
                     {currentUser.role === 'SUPER_ADMIN' && <option value="SUPER_ADMIN">SUPER ADMIN</option>}
@@ -764,7 +773,7 @@ export default function UserManagementView() {
                 </div>
               </div>
 
-              {/* Department & Branch Location (ND1 / ND2) */}
+              {/* Department & Branch Location (ND802 / ND804) */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="font-bold text-slate-700 dark:text-slate-300">Department</label>
@@ -774,6 +783,7 @@ export default function UserManagementView() {
                     className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs font-semibold text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                   >
                     <option value="Sales">Sales</option>
+                    <option value="ADMIN">ADMIN (Admin Executive)</option>
                     <option value="HR">HR</option>
                     <option value="Tech">Tech</option>
                     <option value="Executive">Executive</option>
@@ -792,8 +802,9 @@ export default function UserManagementView() {
                     onChange={(e) => setEditBranch(e.target.value as any)}
                     className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs font-black text-indigo-700 dark:border-slate-700 dark:bg-slate-800 dark:text-indigo-300"
                   >
-                    <option value="ND1">Branch ND1</option>
-                    <option value="ND2">Branch ND2</option>
+                    <option value="ND802">Branch ND802 (Pushkar Sir)</option>
+                    <option value="ND804">Branch ND804 (Parth Sir)</option>
+                    <option value="ND802 & ND804">Both Branches (ND802 &amp; ND804)</option>
                   </select>
                 </div>
               </div>

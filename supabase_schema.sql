@@ -210,6 +210,9 @@ CREATE TABLE IF NOT EXISTS public.wfh_requests (
   created_at TIMESTAMPTZ DEFAULT NOW()
 );
 
+-- Migration: Ensure sales_teams.members exists for per-member quota tracking
+ALTER TABLE IF EXISTS public.sales_teams ADD COLUMN IF NOT EXISTS members JSONB DEFAULT '[]'::jsonb;
+
 -- 12. SALES TEAMS & HIERARCHY TABLE
 CREATE TABLE IF NOT EXISTS public.sales_teams (
   id TEXT PRIMARY KEY,
@@ -220,6 +223,7 @@ CREATE TABLE IF NOT EXISTS public.sales_teams (
   branch_manager_name TEXT,
   team_lead_id TEXT,
   team_lead_name TEXT,
+  members JSONB DEFAULT '[]'::jsonb,
   bdm_ids JSONB DEFAULT '[]'::jsonb,
   bdm_names JSONB DEFAULT '[]'::jsonb,
   bde_ids JSONB DEFAULT '[]'::jsonb,

@@ -38,24 +38,26 @@ import {
 } from 'lucide-react';
 
 export default function Sidebar() {
-  const { currentUser, activeView, setActiveView, setIsBookingModalOpen } = useCRM();
+  const { currentUser, activeView, setActiveView, setIsBookingModalOpen, teams } = useCRM();
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   const role = currentUser.role;
 
   // Determine role-based visibility
-  const canSeeRM = role === 'SUPER_ADMIN' || role === 'RM';
+  const canSeeRM = role === 'SUPER_ADMIN' || role === 'ADMIN' || role === 'RM';
   const canSeeSales =
     role === 'SUPER_ADMIN' ||
+    role === 'ADMIN' ||
     role === 'TECH' ||
     role === 'RM' ||
     role === 'BRANCH_MANAGER' ||
     role === 'TL' ||
     role === 'BDM' ||
     role === 'BDE';
-  const canSeeHR = role === 'SUPER_ADMIN' || role === 'RM' || role === 'HR';
+  const canSeeHR = role === 'SUPER_ADMIN' || role === 'ADMIN' || role === 'RM' || role === 'HR';
   const canSeeUserMgmt =
     role === 'SUPER_ADMIN' ||
+    role === 'ADMIN' ||
     role === 'RM' ||
     role === 'HR' ||
     role === 'TECH' ||
@@ -63,6 +65,7 @@ export default function Sidebar() {
   const canSeeSystem = role === 'SUPER_ADMIN' || role === 'TECH';
   const canSeeTLHub =
     role === 'SUPER_ADMIN' ||
+    role === 'ADMIN' ||
     role === 'RM' ||
     role === 'BRANCH_MANAGER' ||
     role === 'TL';
@@ -81,7 +84,7 @@ export default function Sidebar() {
     { id: 'leads', label: 'Leads', icon: UserCheck },
     { id: 'customers', label: 'Customers', icon: Users2 },
     { id: 'bookings', label: 'Bookings', icon: BookmarkCheck, badge: 'Key' },
-    { id: 'teams', label: 'Teams & Hierarchy', icon: Network, badge: '16 Teams' },
+    { id: 'teams', label: 'Teams & Hierarchy', icon: Network, badge: `${teams.length} Teams` },
     { id: 'followups', label: 'Follow-ups', icon: PhoneCall },
     { id: 'tasks', label: 'Tasks', icon: CheckSquare },
   ];

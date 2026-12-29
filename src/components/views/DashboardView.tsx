@@ -58,7 +58,7 @@ export default function DashboardView() {
 
   const role = currentUser.role;
   const isSalesRole = role === 'BRANCH_MANAGER' || role === 'TL' || role === 'BDM' || role === 'BDE';
-  const canSeeSalesMetrics = role === 'SUPER_ADMIN' || role === 'RM' || isSalesRole;
+  const canSeeSalesMetrics = role === 'SUPER_ADMIN' || role === 'ADMIN' || role === 'RM' || isSalesRole;
 
   // General Metrics
   const totalLeads = customers.length;
@@ -161,6 +161,7 @@ export default function DashboardView() {
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
             {role === 'SUPER_ADMIN' && 'Complete operational overview: Government schemes, business loans, IT delivery & personnel.'}
+            {role === 'ADMIN' && 'Admin overview: Cross-branch operations (ND802 & ND804), teams, HR & user administration.'}
             {role === 'RM' && 'Regional Command: 360° cross-departmental operations, live employee rosters, and revenue targets.'}
             {isSalesRole && 'Sales pipeline: Leads, active customer bookings, team targets, and today’s client follow-ups.'}
             {role === 'HR' && 'Human Resources: Employee directory, real-time attendance, and leave management.'}
@@ -412,18 +413,18 @@ export default function DashboardView() {
             </div>
           </div>
 
-          {/* 16 Teams Target vs Achieved Leaderboard (Super Admin & RM Radar) */}
+          {/* Teams Target vs Achieved Leaderboard (Super Admin & RM Radar) */}
           <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
               <div>
                 <h3 className="font-bold text-sm text-slate-900 dark:text-white flex items-center gap-2">
-                  <span>16 Teams Target &amp; Quota Leaderboard</span>
+                  <span>{teams.length} Teams Target &amp; Quota Leaderboard</span>
                   <span className="rounded-full bg-indigo-50 border border-indigo-200 px-2 py-0.5 text-[10px] font-bold text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
                     {teams.length} Active Sales Pods
                   </span>
                 </h3>
                 <p className="text-xs text-slate-400">
-                  Live tracking of monthly revenue achievement against Super Admin targets across all 16 teams
+                  Live tracking of monthly revenue achievement against Super Admin targets across all {teams.length} teams
                 </p>
               </div>
               <button
@@ -431,7 +432,7 @@ export default function DashboardView() {
                 onClick={() => setActiveView('teams')}
                 className="text-xs font-semibold text-indigo-600 hover:underline shrink-0"
               >
-                Manage All 16 Teams →
+                Manage All {teams.length} Teams →
               </button>
             </div>
 

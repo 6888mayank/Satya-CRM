@@ -431,7 +431,7 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
       name: `${role} User`,
       email: `${role.toLowerCase()}@crmsolutions.in`,
       department: ['BDE', 'BDM', 'TL', 'BRANCH_MANAGER'].includes(role) ? 'Sales' : role === 'HR' ? 'HR' : role === 'TECH' ? 'Tech' : 'Executive',
-      designation: role === 'SUPER_ADMIN' ? 'Super Administrator' : role === 'RM' ? 'Regional Manager (RM)' : role === 'BRANCH_MANAGER' ? 'Branch Sales Manager' : role === 'TL' ? 'Team Leader (TL)' : role === 'BDM' ? 'Business Development Manager (BDM)' : role === 'BDE' ? 'Business Development Executive (BDE)' : `${role} Lead`,
+      designation: role === 'SUPER_ADMIN' ? 'Super Administrator' : role === 'ADMIN' ? 'Admin Executive' : role === 'RM' ? 'Regional Manager (RM)' : role === 'BRANCH_MANAGER' ? 'Branch Sales Manager' : role === 'TL' ? 'Team Leader (TL)' : role === 'BDM' ? 'Business Development Manager (BDM)' : role === 'BDE' ? 'Business Development Executive (BDE)' : `${role} Lead`,
       role,
       status: 'Active',
       avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80',
@@ -1036,11 +1036,6 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
       }
     }
 
-    if (members.length > 5) {
-      alert('Limit Exceeded: A team can have a maximum of 5 members under the TL.');
-      return false;
-    }
-
     const bdmMembers = members.filter((m) => m.role === 'BDM');
     const bdeMembers = members.filter((m) => m.role === 'BDE');
 
@@ -1082,11 +1077,6 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
 
     const team = teams.find((t) => t.id === teamId);
     if (!team) return false;
-
-    if (members.length > 5) {
-      alert('Limit Exceeded: A team can have a maximum of 5 members under the TL.');
-      return false;
-    }
 
     const bdmMembers = members.filter((m) => m.role === 'BDM');
     const bdeMembers = members.filter((m) => m.role === 'BDE');
@@ -1510,24 +1500,25 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
 
     // Shorthand role and department aliases
     const aliasMap: Record<string, string> = {
-      'cso': 'cso@satyasupport.co.in',
-      'superadmin': 'cso@satyasupport.co.in',
-      'admin': 'cso@satyasupport.co.in',
-      'tech': 'tech@satyasupport.co.in',
-      'rm': 'rm@satyasupport.co.in',
-      'bm': 'bm@satyasupport.co.in',
-      'tl': 'tl@satyasupport.co.in',
-      'bdm': 'bdm@satyasupport.co.in',
-      'bde': 'bde@satyasupport.co.in',
-      'hr': 'hr@satyasupport.co.in'
+      'cso': 'aakashchaturvedi@satyasupport.co.in',
+      'superadmin': 'aakashchaturvedi@satyasupport.co.in',
+      'ceo': 'aakashchaturvedi@satyasupport.co.in',
+      'admin': 'princeeverma@satyasupport.co.in',
+      'tech': 'mayanksharma@satyasupport.co.in',
+      'nd802': 'pushkarsharma@satyasupport.co.in',
+      'nd804': 'parthdeep@satyasupport.co.in',
+      'hr': 'ankullahoriya@satyasupport.co.in'
     };
 
     const targetEmailOrId = aliasMap[trimmedId] || trimmedId;
 
-    // Check if an employee code (e.g. EMP-001, EMP-RM-01, EMP-HR-01) was entered
+    // Check if an employee code (e.g. SSS-001) was entered
     const empMatch = employees.find(
       (e) => e.employeeCode && e.employeeCode.toLowerCase() === trimmedId
     );
+
+    const passwordMatches = (u: UserProfile) =>
+      Boolean(u.password) && u.password === trimmedPass;
 
     let matchedUser: UserProfile | undefined = users.find(
       (u) =>
@@ -1535,7 +1526,7 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
           u.id.toLowerCase() === targetEmailOrId ||
           (empMatch && u.email.toLowerCase() === empMatch.email.toLowerCase()) ||
           (empMatch && u.id.toLowerCase() === empMatch.id.toLowerCase())) &&
-        (u.password === trimmedPass || (!u.password && trimmedPass === 'akash@802'))
+        passwordMatches(u)
     );
 
     // Fallback to INITIAL_USERS if state hasn't populated yet
@@ -1545,7 +1536,7 @@ export function CRMProvider({ children }: { children: React.ReactNode }) {
           (u.email.toLowerCase() === targetEmailOrId ||
             u.id.toLowerCase() === targetEmailOrId ||
             (empMatch && u.email.toLowerCase() === empMatch.email.toLowerCase())) &&
-          (u.password === trimmedPass || (!u.password && trimmedPass === 'akash@802'))
+          passwordMatches(u)
       );
     }
 

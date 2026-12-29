@@ -44,7 +44,7 @@ export default function TeamsView() {
 
   // Search & Filter
   const [search, setSearch] = useState('');
-  const [selectedBranch, setSelectedBranch] = useState<'ALL' | 'ND1' | 'ND2'>('ALL');
+  const [selectedBranch, setSelectedBranch] = useState<'ALL' | 'ND802' | 'ND804'>('ALL');
 
   // Super Admin Modals
   const [isNewTeamOpen, setIsNewTeamOpen] = useState(false);
@@ -57,7 +57,7 @@ export default function TeamsView() {
 
   // Super Admin Create Form State
   const [newTeamName, setNewTeamName] = useState('');
-  const [newBranch, setNewBranch] = useState<'ND1' | 'ND2'>('ND1');
+  const [newBranch, setNewBranch] = useState<'ND802' | 'ND804'>('ND802');
   const [newTLId, setNewTLId] = useState('');
   const [newTarget, setNewTarget] = useState<number>(1500000);
   const [newTeamMembers, setNewTeamMembers] = useState<TeamMember[]>([]);
@@ -66,7 +66,7 @@ export default function TeamsView() {
   // Super Admin Edit Form State
   const [editName, setEditName] = useState('');
   const [editTarget, setEditTarget] = useState<number>(1500000);
-  const [editBranch, setEditBranch] = useState<'ND1' | 'ND2'>('ND1');
+  const [editBranch, setEditBranch] = useState<'ND802' | 'ND804'>('ND802');
   const [editTLId, setEditTLId] = useState('');
   const [editRosterMembers, setEditRosterMembers] = useState<TeamMember[]>([]);
   const [selectedRepToAdd, setSelectedRepToAdd] = useState('');
@@ -84,7 +84,7 @@ export default function TeamsView() {
     setEditingTeamSA(team);
     setEditName(team.name);
     setEditTarget(team.targetRevenue);
-    setEditBranch((team.branchName === 'ND2' ? 'ND2' : 'ND1') as 'ND1' | 'ND2');
+    setEditBranch((team.branchName === 'ND804' ? 'ND804' : 'ND802') as 'ND802' | 'ND804');
     setEditTLId(team.teamLeadId || '');
     setEditRosterMembers([...(team.members || [])]);
     setSelectedRepToAdd('');
@@ -95,10 +95,6 @@ export default function TeamsView() {
   };
 
   const handleSuperAdminAddMember = (empId: string) => {
-    if (editRosterMembers.length >= 5) {
-      alert('Team Limit: Maximum 5 members allowed under the Team Leader.');
-      return;
-    }
     const emp = employees.find((e) => e.id === empId);
     if (!emp) return;
     if (editRosterMembers.some((m) => m.id === empId || m.name === emp.name)) {
@@ -206,10 +202,6 @@ export default function TeamsView() {
 
   // Super Admin Create Team
   const handleAddMemberToNewTeam = (empId: string) => {
-    if (newTeamMembers.length >= 5) {
-      alert('Team Limit: Maximum 5 members allowed under the Team Leader.');
-      return;
-    }
     const emp = employees.find((e) => e.id === empId);
     if (!emp) return;
     if (newTeamMembers.some((m) => m.id === empId || m.name === emp.name)) {
@@ -313,7 +305,7 @@ export default function TeamsView() {
             </span>
           </div>
           <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-            Super Admin sets team targets &amp; names • Team Leaders (TL) assign individual quotas to their 5 members
+            Super Admin sets team targets &amp; names • Team Leaders (TL) assign individual quotas to their members
           </p>
         </div>
 
@@ -390,7 +382,7 @@ export default function TeamsView() {
             <Users className="h-4 w-4 text-emerald-500" />
           </div>
           <div className="mt-1 text-lg font-bold text-emerald-600 dark:text-emerald-400">{totalMembersCount} Members</div>
-          <p className="text-[10px] text-slate-400 mt-0.5">Max 5 members / team</p>
+          <p className="text-[10px] text-slate-400 mt-0.5">Active sales reps across teams</p>
         </div>
 
         <div className="rounded-xl border border-slate-200 bg-white p-3.5 shadow-xs dark:border-slate-800 dark:bg-slate-900">
@@ -420,9 +412,9 @@ export default function TeamsView() {
 
         <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 text-xs">
           {[
-            { id: 'ALL', label: 'All Branches (ND1 & ND2)' },
-            { id: 'ND1', label: 'Branch ND1' },
-            { id: 'ND2', label: 'Branch ND2' }
+            { id: 'ALL', label: 'All Branches (ND802 & ND804)' },
+            { id: 'ND802', label: 'Branch ND802 (Pushkar)' },
+            { id: 'ND804', label: 'Branch ND804 (Parth)' }
           ].map((b) => (
             <button
               key={b.id}
@@ -705,8 +697,8 @@ export default function TeamsView() {
                     onChange={(e) => setNewBranch(e.target.value as any)}
                     className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs font-bold text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                   >
-                    <option value="ND1">Branch ND1</option>
-                    <option value="ND2">Branch ND2</option>
+                    <option value="ND802">Branch ND802 (Pushkar Sir)</option>
+                    <option value="ND804">Branch ND804 (Parth Sir)</option>
                   </select>
                 </div>
 
@@ -739,17 +731,17 @@ export default function TeamsView() {
                   className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs font-mono font-bold text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500"
                 />
                 <p className="text-[10px] text-slate-400 mt-1">
-                  Once created, the assigned TL can allocate this quota among up to 5 members.
+                  Once created, the assigned TL can allocate this quota among their team members.
                 </p>
               </div>
 
-              {/* Optional Initial Members (Max 5 - Super Admin Exclusive) */}
+              {/* Optional Initial Members (Super Admin Exclusive) */}
               <div className="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
                 <div className="flex items-center justify-between">
                   <label className="font-semibold text-slate-700 dark:text-slate-300">
-                    Assign Initial Members ({newTeamMembers.length}/5) (Super Admin Only)
+                    Assign Initial Members ({newTeamMembers.length}) (Super Admin Only)
                   </label>
-                  <span className="text-[10px] text-slate-400">Optional • Max 5 members</span>
+                  <span className="text-[10px] text-slate-400">Optional</span>
                 </div>
                 {newTeamMembers.length > 0 && (
                   <div className="space-y-1.5 max-h-36 overflow-y-auto">
@@ -793,7 +785,7 @@ export default function TeamsView() {
                         .filter((rep) => !newTeamMembers.some((m) => m.id === rep.id || m.name === rep.name))
                         .map((rep) => (
                           <option key={rep.id} value={rep.id}>
-                            {rep.name} ({rep.role} • {rep.branch || 'ND1'})
+                            {rep.name} ({rep.role} • {rep.branch || 'ND802'})
                           </option>
                         ))}
                     </select>
@@ -878,8 +870,8 @@ export default function TeamsView() {
                     onChange={(e) => setEditBranch(e.target.value as any)}
                     className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 p-2.5 text-xs font-bold text-slate-900 dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                   >
-                    <option value="ND1">Branch ND1</option>
-                    <option value="ND2">Branch ND2</option>
+                    <option value="ND802">Branch ND802 (Pushkar Sir)</option>
+                    <option value="ND804">Branch ND804 (Parth Sir)</option>
                   </select>
                 </div>
               </div>
@@ -980,8 +972,8 @@ export default function TeamsView() {
                   )}
                 </div>
 
-                {/* Add Member Dropdown (if < 5 members) */}
-                {editRosterMembers.length < 5 ? (
+                {/* Add Member Dropdown */}
+                {true ? (
                   <div className="p-3 rounded-xl border border-dashed border-indigo-200 bg-indigo-50/40 dark:border-indigo-900/60 dark:bg-indigo-950/20">
                     <label className="font-semibold text-indigo-950 dark:text-indigo-200 block mb-1.5">
                       + Add Staff Member (BDM or BDE)
@@ -997,7 +989,7 @@ export default function TeamsView() {
                           .filter((rep) => !editRosterMembers.some((m) => m.id === rep.id || m.name === rep.name))
                           .map((rep) => (
                             <option key={rep.id} value={rep.id}>
-                              {rep.name} ({rep.role} • {rep.branch || 'ND1'})
+                              {rep.name} ({rep.role} • {rep.branch || 'ND802'})
                             </option>
                           ))}
                       </select>

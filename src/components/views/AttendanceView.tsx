@@ -78,9 +78,10 @@ export default function AttendanceView() {
   const wfhCount = attendance.filter((a) => a.status === 'WFH' && a.date === todayStr).length;
   const totalStaff = employees.length;
 
-  // Managerial approval authority: restricted to SUPER_ADMIN, RM, and HR
+  // Managerial approval authority: restricted to SUPER_ADMIN, ADMIN, RM, and HR
   const canApprove =
     currentUser.role === 'SUPER_ADMIN' ||
+    currentUser.role === 'ADMIN' ||
     currentUser.role === 'RM' ||
     currentUser.role === 'HR';
 

@@ -1,5 +1,6 @@
 export type UserRole = 
   | 'SUPER_ADMIN' 
+  | 'ADMIN'
   | 'RM' 
   | 'BRANCH_MANAGER' 
   | 'TL' 
@@ -51,7 +52,7 @@ export interface SalesTeam {
   branchManagerName: string;
   teamLeadId: string;
   teamLeadName: string;
-  members: TeamMember[]; // Up to 5 members per team under the TL
+  members: TeamMember[]; // Sales reps (BDM/BDE) assigned under the TL
   bdmIds: string[];
   bdmNames: string[];
   bdeIds: string[];

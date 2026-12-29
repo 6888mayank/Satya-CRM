@@ -60,9 +60,10 @@ export default function LeavesView() {
 
   const [feedbackMessage, setFeedbackMessage] = useState<string | null>(null);
 
-  // Authority check: Strictly restricted to RM, SUPER_ADMIN, and HR
+  // Authority check: Strictly restricted to RM, SUPER_ADMIN, ADMIN, and HR
   const canApprove =
     currentUser.role === 'SUPER_ADMIN' ||
+    currentUser.role === 'ADMIN' ||
     currentUser.role === 'RM' ||
     currentUser.role === 'HR';
 

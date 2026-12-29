@@ -73,6 +73,12 @@ export default function Header() {
           icon: ShieldCheck,
           label: 'Super Admin'
         };
+      case 'ADMIN':
+        return {
+          bg: 'bg-fuchsia-500/10 text-fuchsia-700 border-fuchsia-200 dark:border-fuchsia-900/40',
+          icon: ShieldCheck,
+          label: 'Admin'
+        };
       case 'RM':
         return {
           bg: 'bg-purple-500/10 text-purple-700 border-purple-200 dark:border-purple-900/40',
@@ -138,7 +144,7 @@ export default function Header() {
         </button>
 
         {/* Quick New Booking Button */}
-        {['SUPER_ADMIN', 'RM', 'BRANCH_MANAGER', 'TL', 'BDM', 'BDE'].includes(currentUser.role) && (
+        {['SUPER_ADMIN', 'ADMIN', 'RM', 'BRANCH_MANAGER', 'TL', 'BDM', 'BDE'].includes(currentUser.role) && (
           <button
             onClick={() => setIsBookingModalOpen(true)}
             className="hidden sm:inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-indigo-700 active:scale-95"
