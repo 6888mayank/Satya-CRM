@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { useCRM } from '@/context/crm-context';
 import { formatCurrency } from '@/lib/utils';
 import { Employee, SalesTeam } from '@/types/crm';
@@ -81,9 +81,25 @@ export default function OrgHierarchyView() {
   const [branchFilter, setBranchFilter] = useState<'ALL' | 'ND802' | 'ND804' | 'CORP'>('ALL');
   const [search, setSearch] = useState('');
   const [expandedTeams, setExpandedTeams] = useState<Set<string>>(() => {
-    // Expand the current user's team by default (or none so tree stays super crisp)
     return new Set(teams.map((t) => t.id));
   });
+  const [userCollapsed, setUserCollapsed] = useState(false);
+
+  // Keep newly loaded teams from Supabase expanded automatically (unless user manually collapsed all)
+  useEffect(() => {
+    if (userCollapsed || teams.length === 0) return;
+    setExpandedTeams((prev) => {
+      const next = new Set(prev);
+      let changed = false;
+      for (const t of teams) {
+        if (!next.has(t.id)) {
+          next.add(t.id);
+          changed = true;
+        }
+      }
+      return changed ? next : prev;
+    });
+  }, [teams, userCollapsed]);
   const [selectedEmp, setSelectedEmp] = useState<Employee | null>(null);
   const [zoom, setZoom] = useState(100);
 
@@ -119,11 +135,17 @@ export default function OrgHierarchyView() {
     [teams]
   );
   const teams802 = useMemo(
-    () => teams.filter((t) => t.branchName === 'ND802'),
+    () =>
+      teams
+        .filter((t) => t.branchName === 'ND802')
+        .sort((a, b) => (b.members.length > 0 ? 1 : 0) - (a.members.length > 0 ? 1 : 0) || a.name.localeCompare(b.name)),
     [teams]
   );
   const teams804 = useMemo(
-    () => teams.filter((t) => t.branchName === 'ND804'),
+    () =>
+      teams
+        .filter((t) => t.branchName === 'ND804')
+        .sort((a, b) => (b.members.length > 0 ? 1 : 0) - (a.members.length > 0 ? 1 : 0) || a.name.localeCompare(b.name)),
     [teams]
   );
 
@@ -162,8 +184,14 @@ export default function OrgHierarchyView() {
     });
   };
 
-  const expandAll = () => setExpandedTeams(new Set(teams.map((t) => t.id)));
-  const collapseAll = () => setExpandedTeams(new Set());
+  const expandAll = () => {
+    setUserCollapsed(false);
+    setExpandedTeams(new Set(teams.map((t) => t.id)));
+  };
+  const collapseAll = () => {
+    setUserCollapsed(true);
+    setExpandedTeams(new Set());
+  };
 
   const findEmpById = (id: string) => employees.find((e) => e.id === id);
 
