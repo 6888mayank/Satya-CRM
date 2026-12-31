@@ -12,6 +12,7 @@ import WFHModal from '@/components/modals/WFHModal';
 // Views
 import DashboardView from '@/components/views/DashboardView';
 import ScorecardView from '@/components/views/ScorecardView';
+import OrgHierarchyView from '@/components/views/OrgHierarchyView';
 import ServicesCatalogView from '@/components/views/ServicesCatalogView';
 import RMCockpitView from '@/components/views/RMCockpitView';
 import TeamsView from '@/components/views/TeamsView';
@@ -51,6 +52,8 @@ function CRMApp() {
         return <DashboardView />;
       case 'scorecards':
         return <ScorecardView />;
+      case 'org-hierarchy':
+        return <OrgHierarchyView />;
       case 'services-catalog':
         return <ServicesCatalogView />;
       case 'rm-cockpit':

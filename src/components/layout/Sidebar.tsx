@@ -280,6 +280,36 @@ export default function Sidebar() {
               </div>
             )}
           </button>
+
+          <button
+            onClick={() => setActiveView('org-hierarchy')}
+            title={isCollapsed ? 'Org Hierarchy Chart' : undefined}
+            className={`group mt-1 flex w-full items-center gap-3 rounded-xl px-3 py-2 text-xs font-medium transition-all ${
+              activeView === 'org-hierarchy'
+                ? 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-xs'
+                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-white'
+            }`}
+          >
+            <Network
+              className={`h-4 w-4 shrink-0 transition-transform group-hover:scale-110 ${
+                activeView === 'org-hierarchy' ? 'text-white' : 'text-violet-500 group-hover:text-violet-600'
+              }`}
+            />
+            {!isCollapsed && (
+              <div className="flex flex-1 items-center justify-between overflow-hidden">
+                <span className="truncate">Org Hierarchy</span>
+                <span
+                  className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold uppercase ${
+                    activeView === 'org-hierarchy'
+                      ? 'bg-white/20 text-white'
+                      : 'bg-violet-50 text-violet-600 dark:bg-violet-950/60 dark:text-violet-400'
+                  }`}
+                >
+                  Chart
+                </span>
+              </div>
+            )}
+          </button>
         </div>
 
         {/* Regional Command Cockpit (RM & Super Admin) */}
