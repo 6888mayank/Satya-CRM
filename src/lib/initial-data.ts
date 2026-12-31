@@ -341,7 +341,7 @@ export const INITIAL_USERS: UserProfile[] = [
     "avatar": "https://ui-avatars.com/api/?name=Gaurav%20Singh&background=4f46e5&color=fff&bold=true",
     "lastLogin": "Active",
     "createdDate": "2026-01-15",
-    "reportingManager": "Pushkar Sharma",
+    "reportingManager": "Harish Singh",
     "branch": "ND802",
     "permissions": [
       "sales.leads.view",
@@ -554,7 +554,7 @@ export const INITIAL_USERS: UserProfile[] = [
     "avatar": "https://ui-avatars.com/api/?name=Gaurav%20Yadav&background=4f46e5&color=fff&bold=true",
     "lastLogin": "Active",
     "createdDate": "2026-01-15",
-    "reportingManager": "Ayush Kumar",
+    "reportingManager": "Harish Singh",
     "branch": "ND802",
     "permissions": [
       "sales.leads.view",
@@ -734,7 +734,7 @@ export const INITIAL_USERS: UserProfile[] = [
     "avatar": "https://ui-avatars.com/api/?name=Purushotam%20Kumar%20Pandey&background=4f46e5&color=fff&bold=true",
     "lastLogin": "Active",
     "createdDate": "2026-01-15",
-    "reportingManager": "Gaurav Singh",
+    "reportingManager": "Bhanu Pratap Singh Rathore",
     "branch": "ND802",
     "permissions": [
       "sales.leads.view",
@@ -778,7 +778,7 @@ export const INITIAL_USERS: UserProfile[] = [
     "avatar": "https://ui-avatars.com/api/?name=Talha%20Hassan&background=4f46e5&color=fff&bold=true",
     "lastLogin": "Active",
     "createdDate": "2026-01-15",
-    "reportingManager": "Gaurav Singh",
+    "reportingManager": "Bhanu Pratap Singh Rathore",
     "branch": "ND802",
     "permissions": [
       "sales.leads.view",
@@ -964,8 +964,8 @@ export const INITIAL_USERS: UserProfile[] = [
     "avatar": "https://ui-avatars.com/api/?name=Himanshu%20Vashist&background=4f46e5&color=fff&bold=true",
     "lastLogin": "Active",
     "createdDate": "2026-01-15",
-    "reportingManager": "Parth Deep",
-    "branch": "ND804",
+    "reportingManager": "Pushkar Sharma",
+    "branch": "ND802",
     "permissions": [
       "sales.leads.view",
       "sales.leads.create",
@@ -1089,7 +1089,7 @@ export const INITIAL_USERS: UserProfile[] = [
     "avatar": "https://ui-avatars.com/api/?name=Sonali%20Sharma&background=4f46e5&color=fff&bold=true",
     "lastLogin": "Active",
     "createdDate": "2026-01-15",
-    "reportingManager": "Aditya Tiwari",
+    "reportingManager": "Mayank Mishra",
     "branch": "ND804",
     "permissions": [
       "sales.leads.view",
@@ -1339,7 +1339,7 @@ export const INITIAL_USERS: UserProfile[] = [
     "avatar": "https://ui-avatars.com/api/?name=Vaishnavi%20Pachadhari&background=4f46e5&color=fff&bold=true",
     "lastLogin": "Active",
     "createdDate": "2026-01-15",
-    "reportingManager": "Akshay Yadav",
+    "reportingManager": "Mayank Mishra",
     "branch": "ND804",
     "permissions": [
       "sales.leads.view",
@@ -1361,8 +1361,8 @@ export const INITIAL_USERS: UserProfile[] = [
     "avatar": "https://ui-avatars.com/api/?name=Pradeep%20Singh&background=4f46e5&color=fff&bold=true",
     "lastLogin": "Active",
     "createdDate": "2026-01-15",
-    "reportingManager": "Himanshu Vashist",
-    "branch": "ND804",
+    "reportingManager": "Ayush Kumar",
+    "branch": "ND802",
     "permissions": [
       "sales.leads.view",
       "sales.leads.create",
@@ -1386,7 +1386,7 @@ export const INITIAL_USERS: UserProfile[] = [
     "lastLogin": "Active",
     "createdDate": "2026-01-15",
     "reportingManager": "Himanshu Vashist",
-    "branch": "ND804",
+    "branch": "ND802",
     "permissions": [
       "sales.leads.view",
       "sales.leads.create",
@@ -1408,7 +1408,7 @@ export const INITIAL_USERS: UserProfile[] = [
     "lastLogin": "Active",
     "createdDate": "2026-01-15",
     "reportingManager": "Himanshu Vashist",
-    "branch": "ND804",
+    "branch": "ND802",
     "permissions": [
       "sales.leads.view",
       "sales.leads.create",
@@ -1430,7 +1430,7 @@ export const INITIAL_USERS: UserProfile[] = [
     "lastLogin": "Active",
     "createdDate": "2026-01-15",
     "reportingManager": "Himanshu Vashist",
-    "branch": "ND804",
+    "branch": "ND802",
     "permissions": [
       "sales.leads.view",
       "sales.leads.create",
@@ -1452,7 +1452,7 @@ export const INITIAL_USERS: UserProfile[] = [
     "lastLogin": "Active",
     "createdDate": "2026-01-15",
     "reportingManager": "Himanshu Vashist",
-    "branch": "ND804",
+    "branch": "ND802",
     "permissions": [
       "sales.leads.view",
       "sales.leads.create",
@@ -1541,8 +1541,8 @@ export const INITIAL_USERS: UserProfile[] = [
     "avatar": "https://ui-avatars.com/api/?name=Karishma%20Chaudhary&background=4f46e5&color=fff&bold=true",
     "lastLogin": "Active",
     "createdDate": "2026-01-15",
-    "reportingManager": "Maahi Yadav",
-    "branch": "ND804",
+    "reportingManager": "Sanchya Diwedi",
+    "branch": "ND802 & ND804",
     "permissions": [
       "sales.leads.view",
       "sales.leads.create",
@@ -1563,7 +1563,7 @@ export const INITIAL_USERS: UserProfile[] = [
     "avatar": "https://ui-avatars.com/api/?name=Karishma%20Varshney&background=4f46e5&color=fff&bold=true",
     "lastLogin": "Active",
     "createdDate": "2026-01-15",
-    "reportingManager": "Maahi Yadav",
+    "reportingManager": "Mayank Mishra",
     "branch": "ND804",
     "permissions": [
       "sales.leads.view",
@@ -1585,8 +1585,8 @@ export const INITIAL_USERS: UserProfile[] = [
     "avatar": "https://ui-avatars.com/api/?name=Devank&background=4f46e5&color=fff&bold=true",
     "lastLogin": "Active",
     "createdDate": "2026-01-15",
-    "reportingManager": "Mayank Mishra",
-    "branch": "ND804",
+    "reportingManager": "Sanchya Diwedi",
+    "branch": "ND802 & ND804",
     "permissions": [
       "sales.leads.view",
       "sales.leads.create",
@@ -1645,19 +1645,22 @@ export const INITIAL_USERS: UserProfile[] = [
     "email": "sanchayadwivedi@satyasupport.co.in",
     "phone": "7486082580",
     "department": "Sales",
-    "designation": "Business Development Executive (BDE)",
-    "role": "BDE",
+    "designation": "Team Leader (TL)",
+    "role": "TL",
     "status": "Active",
     "avatar": "https://ui-avatars.com/api/?name=Sanchya%20Diwedi&background=4f46e5&color=fff&bold=true",
     "lastLogin": "Active",
     "createdDate": "2026-01-15",
-    "reportingManager": "Mayank Mishra",
-    "branch": "ND804",
+    "reportingManager": "Aakash Chaturvedi",
+    "branch": "ND802 & ND804",
     "permissions": [
       "sales.leads.view",
       "sales.leads.create",
       "sales.leads.edit",
       "sales.bookings.view",
+      "sales.bookings.create",
+      "sales.bookings.edit",
+      "sales.payments.view",
       "attendance.view"
     ]
   },
@@ -1695,8 +1698,8 @@ export const INITIAL_USERS: UserProfile[] = [
     "avatar": "https://ui-avatars.com/api/?name=Swarnim%20Tyagi&background=4f46e5&color=fff&bold=true",
     "lastLogin": "Active",
     "createdDate": "2026-01-15",
-    "reportingManager": "Mayank Mishra",
-    "branch": "ND804",
+    "reportingManager": "Sanchya Diwedi",
+    "branch": "ND802 & ND804",
     "permissions": [
       "sales.leads.view",
       "sales.leads.create",
@@ -1740,7 +1743,7 @@ export const INITIAL_USERS: UserProfile[] = [
     "lastLogin": "Active",
     "createdDate": "2026-01-15",
     "reportingManager": "Sanchya Diwedi",
-    "branch": "ND804",
+    "branch": "ND802 & ND804",
     "permissions": [
       "sales.leads.view",
       "sales.leads.create",
@@ -1761,7 +1764,7 @@ export const INITIAL_USERS: UserProfile[] = [
     "avatar": "https://ui-avatars.com/api/?name=Abhishek%20Mishra&background=4f46e5&color=fff&bold=true",
     "lastLogin": "Active",
     "createdDate": "2026-01-15",
-    "reportingManager": "Monu Kumar",
+    "reportingManager": "Akshay Yadav",
     "branch": "ND804",
     "permissions": [
       "sales.leads.view",
@@ -1785,8 +1788,8 @@ export const INITIAL_USERS: UserProfile[] = [
     "avatar": "https://ui-avatars.com/api/?name=Tejas%20Chaturvedi&background=4f46e5&color=fff&bold=true",
     "lastLogin": "Active",
     "createdDate": "2026-01-15",
-    "reportingManager": "Monu Kumar",
-    "branch": "ND804",
+    "reportingManager": "Sanchya Diwedi",
+    "branch": "ND802 & ND804",
     "permissions": [
       "sales.leads.view",
       "sales.leads.create",
@@ -1809,7 +1812,7 @@ export const INITIAL_USERS: UserProfile[] = [
     "avatar": "https://ui-avatars.com/api/?name=Amardeep&background=4f46e5&color=fff&bold=true",
     "lastLogin": "Active",
     "createdDate": "2026-01-15",
-    "reportingManager": "Monu Kumar",
+    "reportingManager": "Maahi Yadav",
     "branch": "ND804",
     "permissions": [
       "sales.leads.view",
@@ -1831,7 +1834,7 @@ export const INITIAL_USERS: UserProfile[] = [
     "avatar": "https://ui-avatars.com/api/?name=Diksha%20Gour&background=4f46e5&color=fff&bold=true",
     "lastLogin": "Active",
     "createdDate": "2026-01-15",
-    "reportingManager": "Monu Kumar",
+    "reportingManager": "Mayank Mishra",
     "branch": "ND804",
     "permissions": [
       "sales.leads.view",
@@ -1875,7 +1878,7 @@ export const INITIAL_USERS: UserProfile[] = [
     "avatar": "https://ui-avatars.com/api/?name=Shruti%20Singh&background=4f46e5&color=fff&bold=true",
     "lastLogin": "Active",
     "createdDate": "2026-01-15",
-    "reportingManager": "Monu Kumar",
+    "reportingManager": "Mayank Mishra",
     "branch": "ND804",
     "permissions": [
       "sales.leads.view",
@@ -2116,7 +2119,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "department": "Sales",
     "designation": "Team Leader (TL)",
     "role": "TL",
-    "reportingManager": "Pushkar Sharma",
+    "reportingManager": "Harish Singh",
     "joiningDate": "2026-01-15",
     "status": "Active",
     "avatar": "https://ui-avatars.com/api/?name=Gaurav%20Singh&background=4f46e5&color=fff&bold=true",
@@ -2296,7 +2299,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "department": "Sales",
     "designation": "Business Development Manager (BDM)",
     "role": "BDM",
-    "reportingManager": "Ayush Kumar",
+    "reportingManager": "Harish Singh",
     "joiningDate": "2026-01-15",
     "status": "Active",
     "avatar": "https://ui-avatars.com/api/?name=Gaurav%20Yadav&background=4f46e5&color=fff&bold=true",
@@ -2306,7 +2309,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "bookingsCount": 0,
     "revenueGenerated": 0,
     "conversionRate": "0%",
-    "teamName": "Team Ayush Kumar"
+    "teamName": "Team Gaurav Singh"
   },
   {
     "id": "u-022",
@@ -2456,7 +2459,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "department": "Sales",
     "designation": "Business Development Executive (BDE)",
     "role": "BDE",
-    "reportingManager": "Gaurav Singh",
+    "reportingManager": "Bhanu Pratap Singh Rathore",
     "joiningDate": "2026-01-15",
     "status": "Active",
     "avatar": "https://ui-avatars.com/api/?name=Purushotam%20Kumar%20Pandey&background=4f46e5&color=fff&bold=true",
@@ -2466,7 +2469,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "bookingsCount": 0,
     "revenueGenerated": 0,
     "conversionRate": "0%",
-    "teamName": "Team Gaurav Singh"
+    "teamName": "Team Bhanu Pratap Singh Rathore"
   },
   {
     "id": "u-030",
@@ -2496,7 +2499,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "department": "Sales",
     "designation": "Business Development Executive (BDE)",
     "role": "BDE",
-    "reportingManager": "Gaurav Singh",
+    "reportingManager": "Bhanu Pratap Singh Rathore",
     "joiningDate": "2026-01-15",
     "status": "Active",
     "avatar": "https://ui-avatars.com/api/?name=Talha%20Hassan&background=4f46e5&color=fff&bold=true",
@@ -2506,7 +2509,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "bookingsCount": 0,
     "revenueGenerated": 0,
     "conversionRate": "0%",
-    "teamName": "Team Gaurav Singh"
+    "teamName": "Team Bhanu Pratap Singh Rathore"
   },
   {
     "id": "u-032",
@@ -2656,12 +2659,12 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "department": "Sales",
     "designation": "Team Leader (TL)",
     "role": "TL",
-    "reportingManager": "Parth Deep",
+    "reportingManager": "Pushkar Sharma",
     "joiningDate": "2026-01-15",
     "status": "Active",
     "avatar": "https://ui-avatars.com/api/?name=Himanshu%20Vashist&background=4f46e5&color=fff&bold=true",
     "employeeCode": "SSS-039",
-    "branch": "ND804",
+    "branch": "ND802",
     "leadsHandled": 0,
     "bookingsCount": 0,
     "revenueGenerated": 0,
@@ -2756,7 +2759,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "department": "Sales",
     "designation": "Business Development Manager (BDM)",
     "role": "BDM",
-    "reportingManager": "Aditya Tiwari",
+    "reportingManager": "Mayank Mishra",
     "joiningDate": "2026-01-15",
     "status": "Active",
     "avatar": "https://ui-avatars.com/api/?name=Sonali%20Sharma&background=4f46e5&color=fff&bold=true",
@@ -2766,7 +2769,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "bookingsCount": 0,
     "revenueGenerated": 0,
     "conversionRate": "0%",
-    "teamName": "Team Aditya Tiwari"
+    "teamName": "Team Mayank Mishra"
   },
   {
     "id": "u-045",
@@ -2976,7 +2979,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "department": "Sales",
     "designation": "Business Development Executive (BDE)",
     "role": "BDE",
-    "reportingManager": "Akshay Yadav",
+    "reportingManager": "Mayank Mishra",
     "joiningDate": "2026-01-15",
     "status": "Active",
     "avatar": "https://ui-avatars.com/api/?name=Vaishnavi%20Pachadhari&background=4f46e5&color=fff&bold=true",
@@ -2986,7 +2989,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "bookingsCount": 0,
     "revenueGenerated": 0,
     "conversionRate": "0%",
-    "teamName": "Team Akshay Yadav"
+    "teamName": "Team Mayank Mishra"
   },
   {
     "id": "u-056",
@@ -2996,17 +2999,17 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "department": "Sales",
     "designation": "Business Development Manager (BDM)",
     "role": "BDM",
-    "reportingManager": "Himanshu Vashist",
+    "reportingManager": "Ayush Kumar",
     "joiningDate": "2026-01-15",
     "status": "Active",
     "avatar": "https://ui-avatars.com/api/?name=Pradeep%20Singh&background=4f46e5&color=fff&bold=true",
     "employeeCode": "SSS-056",
-    "branch": "ND804",
+    "branch": "ND802",
     "leadsHandled": 0,
     "bookingsCount": 0,
     "revenueGenerated": 0,
     "conversionRate": "0%",
-    "teamName": "Team Himanshu Vashist"
+    "teamName": "Team Ayush Kumar"
   },
   {
     "id": "u-057",
@@ -3021,7 +3024,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "status": "Active",
     "avatar": "https://ui-avatars.com/api/?name=Lakshya%20Patel&background=4f46e5&color=fff&bold=true",
     "employeeCode": "SSS-057",
-    "branch": "ND804",
+    "branch": "ND802",
     "leadsHandled": 0,
     "bookingsCount": 0,
     "revenueGenerated": 0,
@@ -3041,7 +3044,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "status": "Active",
     "avatar": "https://ui-avatars.com/api/?name=Mandeep%20Soni&background=4f46e5&color=fff&bold=true",
     "employeeCode": "SSS-058",
-    "branch": "ND804",
+    "branch": "ND802",
     "leadsHandled": 0,
     "bookingsCount": 0,
     "revenueGenerated": 0,
@@ -3061,7 +3064,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "status": "Active",
     "avatar": "https://ui-avatars.com/api/?name=Rajat%20Singh&background=4f46e5&color=fff&bold=true",
     "employeeCode": "SSS-059",
-    "branch": "ND804",
+    "branch": "ND802",
     "leadsHandled": 0,
     "bookingsCount": 0,
     "revenueGenerated": 0,
@@ -3081,7 +3084,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "status": "Active",
     "avatar": "https://ui-avatars.com/api/?name=Simran%20Khan&background=4f46e5&color=fff&bold=true",
     "employeeCode": "SSS-060",
-    "branch": "ND804",
+    "branch": "ND802",
     "leadsHandled": 0,
     "bookingsCount": 0,
     "revenueGenerated": 0,
@@ -3156,17 +3159,17 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "department": "Sales",
     "designation": "Business Development Executive (BDE)",
     "role": "BDE",
-    "reportingManager": "Maahi Yadav",
+    "reportingManager": "Sanchya Diwedi",
     "joiningDate": "2026-01-15",
     "status": "Active",
     "avatar": "https://ui-avatars.com/api/?name=Karishma%20Chaudhary&background=4f46e5&color=fff&bold=true",
     "employeeCode": "SSS-064",
-    "branch": "ND804",
+    "branch": "ND802 & ND804",
     "leadsHandled": 0,
     "bookingsCount": 0,
     "revenueGenerated": 0,
     "conversionRate": "0%",
-    "teamName": "Team Maahi Yadav"
+    "teamName": "Team Sanchya Diwedi"
   },
   {
     "id": "u-065",
@@ -3176,7 +3179,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "department": "Sales",
     "designation": "Business Development Executive (BDE)",
     "role": "BDE",
-    "reportingManager": "Maahi Yadav",
+    "reportingManager": "Mayank Mishra",
     "joiningDate": "2026-01-15",
     "status": "Active",
     "avatar": "https://ui-avatars.com/api/?name=Karishma%20Varshney&background=4f46e5&color=fff&bold=true",
@@ -3186,7 +3189,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "bookingsCount": 0,
     "revenueGenerated": 0,
     "conversionRate": "0%",
-    "teamName": "Team Maahi Yadav"
+    "teamName": "Team Mayank Mishra"
   },
   {
     "id": "u-066",
@@ -3196,17 +3199,17 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "department": "Sales",
     "designation": "Business Development Executive (BDE)",
     "role": "BDE",
-    "reportingManager": "Mayank Mishra",
+    "reportingManager": "Sanchya Diwedi",
     "joiningDate": "2026-01-15",
     "status": "Active",
     "avatar": "https://ui-avatars.com/api/?name=Devank&background=4f46e5&color=fff&bold=true",
     "employeeCode": "SSS-066",
-    "branch": "ND804",
+    "branch": "ND802 & ND804",
     "leadsHandled": 0,
     "bookingsCount": 0,
     "revenueGenerated": 0,
     "conversionRate": "0%",
-    "teamName": "Team Mayank Mishra"
+    "teamName": "Team Sanchya Diwedi"
   },
   {
     "id": "u-067",
@@ -3254,19 +3257,19 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "email": "sanchayadwivedi@satyasupport.co.in",
     "phone": "7486082580",
     "department": "Sales",
-    "designation": "Business Development Executive (BDE)",
-    "role": "BDE",
-    "reportingManager": "Mayank Mishra",
+    "designation": "Team Leader (TL)",
+    "role": "TL",
+    "reportingManager": "Aakash Chaturvedi",
     "joiningDate": "2026-01-15",
     "status": "Active",
     "avatar": "https://ui-avatars.com/api/?name=Sanchya%20Diwedi&background=4f46e5&color=fff&bold=true",
     "employeeCode": "SSS-069",
-    "branch": "ND804",
+    "branch": "ND802 & ND804",
     "leadsHandled": 0,
     "bookingsCount": 0,
     "revenueGenerated": 0,
     "conversionRate": "0%",
-    "teamName": "Team Mayank Mishra"
+    "teamName": "Team Sanchya Diwedi"
   },
   {
     "id": "u-070",
@@ -3296,17 +3299,17 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "department": "Sales",
     "designation": "Business Development Executive (BDE)",
     "role": "BDE",
-    "reportingManager": "Mayank Mishra",
+    "reportingManager": "Sanchya Diwedi",
     "joiningDate": "2026-01-15",
     "status": "Active",
     "avatar": "https://ui-avatars.com/api/?name=Swarnim%20Tyagi&background=4f46e5&color=fff&bold=true",
     "employeeCode": "SSS-071",
-    "branch": "ND804",
+    "branch": "ND802 & ND804",
     "leadsHandled": 0,
     "bookingsCount": 0,
     "revenueGenerated": 0,
     "conversionRate": "0%",
-    "teamName": "Team Mayank Mishra"
+    "teamName": "Team Sanchya Diwedi"
   },
   {
     "id": "u-072",
@@ -3341,12 +3344,12 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "status": "Active",
     "avatar": "https://ui-avatars.com/api/?name=Aman%20Akhtar&background=4f46e5&color=fff&bold=true",
     "employeeCode": "SSS-073",
-    "branch": "ND804",
+    "branch": "ND802 & ND804",
     "leadsHandled": 0,
     "bookingsCount": 0,
     "revenueGenerated": 0,
     "conversionRate": "0%",
-    "teamName": "Team Mayank Mishra"
+    "teamName": "Team Sanchya Diwedi"
   },
   {
     "id": "u-074",
@@ -3356,7 +3359,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "department": "Sales",
     "designation": "Business Development Manager (BDM)",
     "role": "BDM",
-    "reportingManager": "Monu Kumar",
+    "reportingManager": "Akshay Yadav",
     "joiningDate": "2026-01-15",
     "status": "Active",
     "avatar": "https://ui-avatars.com/api/?name=Abhishek%20Mishra&background=4f46e5&color=fff&bold=true",
@@ -3366,7 +3369,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "bookingsCount": 0,
     "revenueGenerated": 0,
     "conversionRate": "0%",
-    "teamName": "Team Monu Kumar"
+    "teamName": "Team Akshay Yadav"
   },
   {
     "id": "u-075",
@@ -3376,17 +3379,17 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "department": "Sales",
     "designation": "Business Development Manager (BDM)",
     "role": "BDM",
-    "reportingManager": "Monu Kumar",
+    "reportingManager": "Sanchya Diwedi",
     "joiningDate": "2026-01-15",
     "status": "Active",
     "avatar": "https://ui-avatars.com/api/?name=Tejas%20Chaturvedi&background=4f46e5&color=fff&bold=true",
     "employeeCode": "SSS-075",
-    "branch": "ND804",
+    "branch": "ND802 & ND804",
     "leadsHandled": 0,
     "bookingsCount": 0,
     "revenueGenerated": 0,
     "conversionRate": "0%",
-    "teamName": "Team Monu Kumar"
+    "teamName": "Team Sanchya Diwedi"
   },
   {
     "id": "u-076",
@@ -3396,7 +3399,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "department": "Sales",
     "designation": "Business Development Executive (BDE)",
     "role": "BDE",
-    "reportingManager": "Monu Kumar",
+    "reportingManager": "Maahi Yadav",
     "joiningDate": "2026-01-15",
     "status": "Active",
     "avatar": "https://ui-avatars.com/api/?name=Amardeep&background=4f46e5&color=fff&bold=true",
@@ -3406,7 +3409,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "bookingsCount": 0,
     "revenueGenerated": 0,
     "conversionRate": "0%",
-    "teamName": "Team Monu Kumar"
+    "teamName": "Team Maahi Yadav"
   },
   {
     "id": "u-077",
@@ -3416,7 +3419,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "department": "Sales",
     "designation": "Business Development Executive (BDE)",
     "role": "BDE",
-    "reportingManager": "Monu Kumar",
+    "reportingManager": "Mayank Mishra",
     "joiningDate": "2026-01-15",
     "status": "Active",
     "avatar": "https://ui-avatars.com/api/?name=Diksha%20Gour&background=4f46e5&color=fff&bold=true",
@@ -3426,7 +3429,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "bookingsCount": 0,
     "revenueGenerated": 0,
     "conversionRate": "0%",
-    "teamName": "Team Monu Kumar"
+    "teamName": "Team Mayank Mishra"
   },
   {
     "id": "u-078",
@@ -3456,7 +3459,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "department": "Sales",
     "designation": "Business Development Executive (BDE)",
     "role": "BDE",
-    "reportingManager": "Monu Kumar",
+    "reportingManager": "Mayank Mishra",
     "joiningDate": "2026-01-15",
     "status": "Active",
     "avatar": "https://ui-avatars.com/api/?name=Shruti%20Singh&background=4f46e5&color=fff&bold=true",
@@ -3466,7 +3469,7 @@ export const INITIAL_EMPLOYEES: Employee[] = [
     "bookingsCount": 0,
     "revenueGenerated": 0,
     "conversionRate": "0%",
-    "teamName": "Team Monu Kumar"
+    "teamName": "Team Mayank Mishra"
   }
 ];
 
@@ -3592,19 +3595,19 @@ export const INITIAL_TEAMS: SalesTeam[] = [
     "branchManagerName": "Pushkar Sharma",
     "teamLeadId": "u-010",
     "teamLeadName": "Ayush Kumar",
-    "targetRevenue": 754000,
-    "achievedRevenue": 826711,
+    "targetRevenue": 750000,
+    "achievedRevenue": 944711,
     "activeLeadsCount": 0,
     "createdAt": "2026-01-15",
     "bdmIds": [
       "u-020",
-      "u-021",
-      "u-022"
+      "u-022",
+      "u-056"
     ],
     "bdmNames": [
       "Ananya Aggrawal",
-      "Gaurav Yadav",
-      "Masoom Singh"
+      "Masoom Singh",
+      "Pradeep Singh"
     ],
     "bdeIds": [
       "u-023"
@@ -3623,15 +3626,6 @@ export const INITIAL_TEAMS: SalesTeam[] = [
         "phone": "7383177169"
       },
       {
-        "id": "u-021",
-        "name": "Gaurav Yadav",
-        "role": "BDM",
-        "targetRevenue": 144000,
-        "achievedRevenue": 20000,
-        "email": "gauravyadav@satyasupport.co.in",
-        "phone": "7383127119"
-      },
-      {
         "id": "u-022",
         "name": "Masoom Singh",
         "role": "BDM",
@@ -3639,6 +3633,15 @@ export const INITIAL_TEAMS: SalesTeam[] = [
         "achievedRevenue": 19746,
         "email": "masoomsingh@satyasupport.co.in",
         "phone": "7600415281"
+      },
+      {
+        "id": "u-056",
+        "name": "Pradeep Singh",
+        "role": "BDM",
+        "targetRevenue": 140000,
+        "achievedRevenue": 138000,
+        "email": "pradeepsingh@satyasupport.co.in",
+        "phone": "8866121041"
       },
       {
         "id": "u-023",
@@ -3660,8 +3663,8 @@ export const INITIAL_TEAMS: SalesTeam[] = [
     "branchManagerName": "Pushkar Sharma",
     "teamLeadId": "u-011",
     "teamLeadName": "Bhanu Pratap Singh Rathore",
-    "targetRevenue": 610000,
-    "achievedRevenue": 375148,
+    "targetRevenue": 798000,
+    "achievedRevenue": 661501,
     "activeLeadsCount": 0,
     "createdAt": "2026-01-15",
     "bdmIds": [],
@@ -3670,13 +3673,17 @@ export const INITIAL_TEAMS: SalesTeam[] = [
       "u-024",
       "u-025",
       "u-026",
-      "u-027"
+      "u-029",
+      "u-027",
+      "u-031"
     ],
     "bdeNames": [
       "Divya Kaushik",
       "Harish Singh",
       "Mohammad Akmal Khan",
-      "Riya Sharma"
+      "Purushotam Kumar Pandey",
+      "Riya Sharma",
+      "Talha Hassan"
     ],
     "members": [
       {
@@ -3707,6 +3714,15 @@ export const INITIAL_TEAMS: SalesTeam[] = [
         "phone": "7383153482"
       },
       {
+        "id": "u-029",
+        "name": "Purushotam Kumar Pandey",
+        "role": "BDE",
+        "targetRevenue": 100000,
+        "achievedRevenue": 174658,
+        "email": "purushotampandey@satyasupport.co.in",
+        "phone": "7383185699"
+      },
+      {
         "id": "u-027",
         "name": "Riya Sharma",
         "role": "BDE",
@@ -3714,6 +3730,15 @@ export const INITIAL_TEAMS: SalesTeam[] = [
         "achievedRevenue": 0,
         "email": "riyasharma@satyasupport.co.in",
         "phone": "8866121149"
+      },
+      {
+        "id": "u-031",
+        "name": "Talha Hassan",
+        "role": "BDE",
+        "targetRevenue": 88000,
+        "achievedRevenue": 111695,
+        "email": "talhahassan@satyasupport.co.in",
+        "phone": "7600199481"
       }
     ]
   },
@@ -3726,25 +3751,34 @@ export const INITIAL_TEAMS: SalesTeam[] = [
     "branchManagerName": "Pushkar Sharma",
     "teamLeadId": "u-012",
     "teamLeadName": "Gaurav Singh",
-    "targetRevenue": 514000,
-    "achievedRevenue": 469751,
+    "targetRevenue": 470000,
+    "achievedRevenue": 203398,
     "activeLeadsCount": 0,
     "createdAt": "2026-01-15",
-    "bdmIds": [],
-    "bdmNames": [],
+    "bdmIds": [
+      "u-021"
+    ],
+    "bdmNames": [
+      "Gaurav Yadav"
+    ],
     "bdeIds": [
       "u-028",
-      "u-029",
-      "u-030",
-      "u-031"
+      "u-030"
     ],
     "bdeNames": [
       "Priya Kumari",
-      "Purushotam Kumar Pandey",
-      "Raj Yadav",
-      "Talha Hassan"
+      "Raj Yadav"
     ],
     "members": [
+      {
+        "id": "u-021",
+        "name": "Gaurav Yadav",
+        "role": "BDM",
+        "targetRevenue": 144000,
+        "achievedRevenue": 20000,
+        "email": "gauravyadav@satyasupport.co.in",
+        "phone": "7383127119"
+      },
       {
         "id": "u-028",
         "name": "Priya Kumari",
@@ -3755,15 +3789,6 @@ export const INITIAL_TEAMS: SalesTeam[] = [
         "phone": "7383119543"
       },
       {
-        "id": "u-029",
-        "name": "Purushotam Kumar Pandey",
-        "role": "BDE",
-        "targetRevenue": 100000,
-        "achievedRevenue": 174658,
-        "email": "purushotampandey@satyasupport.co.in",
-        "phone": "7383185699"
-      },
-      {
         "id": "u-030",
         "name": "Raj Yadav",
         "role": "BDE",
@@ -3771,15 +3796,6 @@ export const INITIAL_TEAMS: SalesTeam[] = [
         "achievedRevenue": 6525,
         "email": "rajyadav@satyasupport.co.in",
         "phone": "7383187436"
-      },
-      {
-        "id": "u-031",
-        "name": "Talha Hassan",
-        "role": "BDE",
-        "targetRevenue": 88000,
-        "achievedRevenue": 111695,
-        "email": "talhahassan@satyasupport.co.in",
-        "phone": "7600199481"
       }
     ]
   },
@@ -3882,6 +3898,72 @@ export const INITIAL_TEAMS: SalesTeam[] = [
     "members": []
   },
   {
+    "id": "team-nd802-07",
+    "name": "ND802 - Team Himanshu Vashist",
+    "division": "All Services",
+    "branchName": "ND802",
+    "branchManagerId": "u-002",
+    "branchManagerName": "Pushkar Sharma",
+    "teamLeadId": "u-039",
+    "teamLeadName": "Himanshu Vashist",
+    "targetRevenue": 500000,
+    "achievedRevenue": 552668,
+    "activeLeadsCount": 0,
+    "createdAt": "2026-01-15",
+    "bdmIds": [],
+    "bdmNames": [],
+    "bdeIds": [
+      "u-057",
+      "u-058",
+      "u-059",
+      "u-060"
+    ],
+    "bdeNames": [
+      "Lakshya Patel",
+      "Mandeep Soni",
+      "Rajat Singh",
+      "Simran Khan"
+    ],
+    "members": [
+      {
+        "id": "u-057",
+        "name": "Lakshya Patel",
+        "role": "BDE",
+        "targetRevenue": 100000,
+        "achievedRevenue": 31000,
+        "email": "lakshyapatel@satyasupport.co.in",
+        "phone": "7383170211"
+      },
+      {
+        "id": "u-058",
+        "name": "Mandeep Soni",
+        "role": "BDE",
+        "targetRevenue": 100000,
+        "achievedRevenue": 61127,
+        "email": "mandeepsoni@satyasupport.co.in",
+        "phone": "7383132143"
+      },
+      {
+        "id": "u-059",
+        "name": "Rajat Singh",
+        "role": "BDE",
+        "targetRevenue": 0,
+        "achievedRevenue": 0,
+        "email": "rajatsingh@satyasupport.co.in",
+        "phone": "7486055196"
+      },
+      {
+        "id": "u-060",
+        "name": "Simran Khan",
+        "role": "BDE",
+        "targetRevenue": 100000,
+        "achievedRevenue": 150169,
+        "email": "simrankhan@satyasupport.co.in",
+        "phone": "7383123270"
+      }
+    ]
+  },
+  {
     "id": "team-nd804-01",
     "name": "ND804 - Team Aditya Tiwari",
     "division": "All Services",
@@ -3890,16 +3972,14 @@ export const INITIAL_TEAMS: SalesTeam[] = [
     "branchManagerName": "Parth Deep",
     "teamLeadId": "u-037",
     "teamLeadName": "Aditya Tiwari",
-    "targetRevenue": 840000,
-    "achievedRevenue": 843814,
+    "targetRevenue": 740000,
+    "achievedRevenue": 793314,
     "activeLeadsCount": 0,
     "createdAt": "2026-01-15",
     "bdmIds": [
-      "u-044",
       "u-045"
     ],
     "bdmNames": [
-      "Sonali Sharma",
       "Utsav Singh"
     ],
     "bdeIds": [
@@ -3917,15 +3997,6 @@ export const INITIAL_TEAMS: SalesTeam[] = [
       "Yajat Sahai"
     ],
     "members": [
-      {
-        "id": "u-044",
-        "name": "Sonali Sharma",
-        "role": "BDM",
-        "targetRevenue": 100000,
-        "achievedRevenue": 50500,
-        "email": "sonalisharma@satyasupport.co.in",
-        "phone": "7383161934"
-      },
       {
         "id": "u-045",
         "name": "Utsav Singh",
@@ -3991,29 +4062,38 @@ export const INITIAL_TEAMS: SalesTeam[] = [
     "branchManagerName": "Parth Deep",
     "teamLeadId": "u-038",
     "teamLeadName": "Akshay Yadav",
-    "targetRevenue": 696400,
-    "achievedRevenue": 912248,
+    "targetRevenue": 676400,
+    "achievedRevenue": 1014540,
     "activeLeadsCount": 0,
     "createdAt": "2026-01-15",
     "bdmIds": [
+      "u-074",
       "u-051",
       "u-052"
     ],
     "bdmNames": [
+      "Abhishek Mishra",
       "Milan Upadhyay",
       "Vansh Kumar"
     ],
     "bdeIds": [
       "u-053",
-      "u-054",
-      "u-055"
+      "u-054"
     ],
     "bdeNames": [
       "Krishna Kumar Pintu",
-      "Prapti Srivastava",
-      "Vaishnavi Pachadhari"
+      "Prapti Srivastava"
     ],
     "members": [
+      {
+        "id": "u-074",
+        "name": "Abhishek Mishra",
+        "role": "BDM",
+        "targetRevenue": 80000,
+        "achievedRevenue": 124792,
+        "email": "abhishekmishra@satyasupport.co.in",
+        "phone": "7383109497"
+      },
       {
         "id": "u-051",
         "name": "Milan Upadhyay",
@@ -4049,94 +4129,6 @@ export const INITIAL_TEAMS: SalesTeam[] = [
         "achievedRevenue": 46254,
         "email": "praptishrivastav@satyasupport.co.in",
         "phone": "7383131082"
-      },
-      {
-        "id": "u-055",
-        "name": "Vaishnavi Pachadhari",
-        "role": "BDE",
-        "targetRevenue": 100000,
-        "achievedRevenue": 22500,
-        "email": "vaishnavipachadhari@satyasupport.co.in",
-        "phone": "7383109389"
-      }
-    ]
-  },
-  {
-    "id": "team-nd804-03",
-    "name": "ND804 - Team Himanshu Vashist",
-    "division": "All Services",
-    "branchName": "ND804",
-    "branchManagerId": "u-003",
-    "branchManagerName": "Parth Deep",
-    "teamLeadId": "u-039",
-    "teamLeadName": "Himanshu Vashist",
-    "targetRevenue": 640000,
-    "achievedRevenue": 690668,
-    "activeLeadsCount": 0,
-    "createdAt": "2026-01-15",
-    "bdmIds": [
-      "u-056"
-    ],
-    "bdmNames": [
-      "Pradeep Singh"
-    ],
-    "bdeIds": [
-      "u-057",
-      "u-058",
-      "u-059",
-      "u-060"
-    ],
-    "bdeNames": [
-      "Lakshya Patel",
-      "Mandeep Soni",
-      "Rajat Singh",
-      "Simran Khan"
-    ],
-    "members": [
-      {
-        "id": "u-056",
-        "name": "Pradeep Singh",
-        "role": "BDM",
-        "targetRevenue": 140000,
-        "achievedRevenue": 138000,
-        "email": "pradeepsingh@satyasupport.co.in",
-        "phone": "8866121041"
-      },
-      {
-        "id": "u-057",
-        "name": "Lakshya Patel",
-        "role": "BDE",
-        "targetRevenue": 100000,
-        "achievedRevenue": 31000,
-        "email": "lakshyapatel@satyasupport.co.in",
-        "phone": "7383170211"
-      },
-      {
-        "id": "u-058",
-        "name": "Mandeep Soni",
-        "role": "BDE",
-        "targetRevenue": 100000,
-        "achievedRevenue": 61127,
-        "email": "mandeepsoni@satyasupport.co.in",
-        "phone": "7383132143"
-      },
-      {
-        "id": "u-059",
-        "name": "Rajat Singh",
-        "role": "BDE",
-        "targetRevenue": 0,
-        "achievedRevenue": 0,
-        "email": "rajatsingh@satyasupport.co.in",
-        "phone": "7486055196"
-      },
-      {
-        "id": "u-060",
-        "name": "Simran Khan",
-        "role": "BDE",
-        "targetRevenue": 100000,
-        "achievedRevenue": 150169,
-        "email": "simrankhan@satyasupport.co.in",
-        "phone": "7383123270"
       }
     ]
   },
@@ -4149,8 +4141,8 @@ export const INITIAL_TEAMS: SalesTeam[] = [
     "branchManagerName": "Parth Deep",
     "teamLeadId": "u-040",
     "teamLeadName": "Maahi Yadav",
-    "targetRevenue": 668000,
-    "achievedRevenue": 499009,
+    "targetRevenue": 588000,
+    "achievedRevenue": 450280,
     "activeLeadsCount": 0,
     "createdAt": "2026-01-15",
     "bdmIds": [
@@ -4160,16 +4152,14 @@ export const INITIAL_TEAMS: SalesTeam[] = [
       "Prince Kumar Jha"
     ],
     "bdeIds": [
+      "u-076",
       "u-062",
-      "u-063",
-      "u-064",
-      "u-065"
+      "u-063"
     ],
     "bdeNames": [
+      "Amardeep",
       "Deeksha Chaudhary",
-      "Dheeraj Kumar",
-      "Karishma Chaudhary",
-      "Karishma Varshney"
+      "Dheeraj Kumar"
     ],
     "members": [
       {
@@ -4180,6 +4170,15 @@ export const INITIAL_TEAMS: SalesTeam[] = [
         "achievedRevenue": 8000,
         "email": "princekumarjha@satyasupport.co.in",
         "phone": "6358259024"
+      },
+      {
+        "id": "u-076",
+        "name": "Amardeep",
+        "role": "BDE",
+        "targetRevenue": 100000,
+        "achievedRevenue": 94237,
+        "email": "amardeep@satyasupport.co.in",
+        "phone": "7383186205"
       },
       {
         "id": "u-062",
@@ -4198,24 +4197,6 @@ export const INITIAL_TEAMS: SalesTeam[] = [
         "achievedRevenue": 86250,
         "email": "dheerajkumar@satyasupport.co.in",
         "phone": "7383120930"
-      },
-      {
-        "id": "u-064",
-        "name": "Karishma Chaudhary",
-        "role": "BDE",
-        "targetRevenue": 100000,
-        "achievedRevenue": 100297,
-        "email": "karishmachaudhary@satyasupport.co.in",
-        "phone": "7383109408"
-      },
-      {
-        "id": "u-065",
-        "name": "Karishma Varshney",
-        "role": "BDE",
-        "targetRevenue": 80000,
-        "achievedRevenue": 42669,
-        "email": "karishmavarshney@satyasupport.co.in",
-        "phone": "7383180082"
       }
     ]
   },
@@ -4228,41 +4209,63 @@ export const INITIAL_TEAMS: SalesTeam[] = [
     "branchManagerName": "Parth Deep",
     "teamLeadId": "u-041",
     "teamLeadName": "Mayank Mishra",
-    "targetRevenue": 1006000,
-    "achievedRevenue": 1355242,
+    "targetRevenue": 1126000,
+    "achievedRevenue": 883543,
     "activeLeadsCount": 0,
     "createdAt": "2026-01-15",
-    "bdmIds": [],
-    "bdmNames": [],
+    "bdmIds": [
+      "u-044"
+    ],
+    "bdmNames": [
+      "Sonali Sharma"
+    ],
     "bdeIds": [
-      "u-066",
+      "u-077",
+      "u-065",
       "u-067",
       "u-068",
-      "u-069",
       "u-070",
-      "u-071",
-      "u-072",
-      "u-073"
+      "u-079",
+      "u-055",
+      "u-072"
     ],
     "bdeNames": [
-      "Devank",
+      "Diksha Gour",
+      "Karishma Varshney",
       "Kartik Sharma",
       "Manoj Kumar Soni",
-      "Sanchya Diwedi",
       "Saurav Kumar",
-      "Swarnim Tyagi",
-      "Zaid Yakub",
-      "Aman Akhtar"
+      "Shruti Singh",
+      "Vaishnavi Pachadhari",
+      "Zaid Yakub"
     ],
     "members": [
       {
-        "id": "u-066",
-        "name": "Devank",
+        "id": "u-044",
+        "name": "Sonali Sharma",
+        "role": "BDM",
+        "targetRevenue": 100000,
+        "achievedRevenue": 50500,
+        "email": "sonalisharma@satyasupport.co.in",
+        "phone": "7383161934"
+      },
+      {
+        "id": "u-077",
+        "name": "Diksha Gour",
+        "role": "BDE",
+        "targetRevenue": 100000,
+        "achievedRevenue": 135034,
+        "email": "dikshagour@satyasupport.co.in",
+        "phone": "7600203914"
+      },
+      {
+        "id": "u-065",
+        "name": "Karishma Varshney",
         "role": "BDE",
         "targetRevenue": 80000,
-        "achievedRevenue": 79749,
-        "email": "devanksaini@satyasupport.co.in",
-        "phone": "7600203985"
+        "achievedRevenue": 42669,
+        "email": "karishmavarshney@satyasupport.co.in",
+        "phone": "7383180082"
       },
       {
         "id": "u-067",
@@ -4283,15 +4286,6 @@ export const INITIAL_TEAMS: SalesTeam[] = [
         "phone": "7383154791"
       },
       {
-        "id": "u-069",
-        "name": "Sanchya Diwedi",
-        "role": "BDE",
-        "targetRevenue": 180000,
-        "achievedRevenue": 626017,
-        "email": "sanchayadwivedi@satyasupport.co.in",
-        "phone": "7486082580"
-      },
-      {
         "id": "u-070",
         "name": "Saurav Kumar",
         "role": "BDE",
@@ -4301,13 +4295,22 @@ export const INITIAL_TEAMS: SalesTeam[] = [
         "phone": "7383107284"
       },
       {
-        "id": "u-071",
-        "name": "Swarnim Tyagi",
+        "id": "u-079",
+        "name": "Shruti Singh",
         "role": "BDE",
         "targetRevenue": 100000,
-        "achievedRevenue": 78517,
-        "email": "swarnimtyagi@satyasupport.co.in",
-        "phone": "7383154243"
+        "achievedRevenue": 61881,
+        "email": "shrutisingh@satyasupport.co.in",
+        "phone": "7383123593"
+      },
+      {
+        "id": "u-055",
+        "name": "Vaishnavi Pachadhari",
+        "role": "BDE",
+        "targetRevenue": 100000,
+        "achievedRevenue": 22500,
+        "email": "vaishnavipachadhari@satyasupport.co.in",
+        "phone": "7383109389"
       },
       {
         "id": "u-072",
@@ -4317,15 +4320,6 @@ export const INITIAL_TEAMS: SalesTeam[] = [
         "achievedRevenue": 70000,
         "email": "zaidyakub@satyasupport.co.in",
         "phone": "7383123521"
-      },
-      {
-        "id": "u-073",
-        "name": "Aman Akhtar",
-        "role": "BDE",
-        "targetRevenue": 0,
-        "achievedRevenue": 0,
-        "email": "amanakhtar@satyasupport.co.in",
-        "phone": "7486064935"
       }
     ]
   },
@@ -4338,67 +4332,19 @@ export const INITIAL_TEAMS: SalesTeam[] = [
     "branchManagerName": "Parth Deep",
     "teamLeadId": "u-042",
     "teamLeadName": "Monu Kumar",
-    "targetRevenue": 798000,
-    "achievedRevenue": 765753,
+    "targetRevenue": 330000,
+    "achievedRevenue": 296809,
     "activeLeadsCount": 0,
     "createdAt": "2026-01-15",
-    "bdmIds": [
-      "u-074",
-      "u-075"
-    ],
-    "bdmNames": [
-      "Abhishek Mishra",
-      "Tejas Chaturvedi"
-    ],
+    "bdmIds": [],
+    "bdmNames": [],
     "bdeIds": [
-      "u-076",
-      "u-077",
-      "u-078",
-      "u-079"
+      "u-078"
     ],
     "bdeNames": [
-      "Amardeep",
-      "Diksha Gour",
-      "Rohit Kumar Kushwaha",
-      "Shruti Singh"
+      "Rohit Kumar Kushwaha"
     ],
     "members": [
-      {
-        "id": "u-074",
-        "name": "Abhishek Mishra",
-        "role": "BDM",
-        "targetRevenue": 80000,
-        "achievedRevenue": 124792,
-        "email": "abhishekmishra@satyasupport.co.in",
-        "phone": "7383109497"
-      },
-      {
-        "id": "u-075",
-        "name": "Tejas Chaturvedi",
-        "role": "BDM",
-        "targetRevenue": 88000,
-        "achievedRevenue": 53000,
-        "email": "tejashchaturvedi@satyasupport.co.in",
-        "phone": "7383123692"
-      },
-      {
-        "id": "u-076",
-        "name": "Amardeep",
-        "role": "BDE",
-        "targetRevenue": 100000,
-        "achievedRevenue": 94237,
-        "email": "amardeep@satyasupport.co.in",
-        "phone": "7383186205"
-      },
-      {
-        "id": "u-077",
-        "name": "Diksha Gour",
-        "role": "BDE",
-        "targetRevenue": 100000,
-        "achievedRevenue": 135034,
-        "email": "dikshagour@satyasupport.co.in",
-        "phone": "7600203914"
-      },
       {
         "id": "u-078",
         "name": "Rohit Kumar Kushwaha",
@@ -4407,15 +4353,6 @@ export const INITIAL_TEAMS: SalesTeam[] = [
         "achievedRevenue": 71284,
         "email": "rohitkushwaha@satyasupport.co.in",
         "phone": "7486082585"
-      },
-      {
-        "id": "u-079",
-        "name": "Shruti Singh",
-        "role": "BDE",
-        "targetRevenue": 100000,
-        "achievedRevenue": 61881,
-        "email": "shrutisingh@satyasupport.co.in",
-        "phone": "7383123593"
       }
     ]
   },
@@ -4456,6 +4393,85 @@ export const INITIAL_TEAMS: SalesTeam[] = [
     "bdeIds": [],
     "bdeNames": [],
     "members": []
+  },
+  {
+    "id": "team-corp-02",
+    "name": "Both Branches - Team Sanchya Diwedi",
+    "division": "All Services",
+    "branchName": "ND802 & ND804",
+    "branchManagerId": "u-001",
+    "branchManagerName": "Aakash Chaturvedi",
+    "teamLeadId": "u-069",
+    "teamLeadName": "Sanchya Diwedi",
+    "targetRevenue": 548000,
+    "achievedRevenue": 937580,
+    "activeLeadsCount": 0,
+    "createdAt": "2026-01-15",
+    "bdmIds": [
+      "u-075"
+    ],
+    "bdmNames": [
+      "Tejas Chaturvedi"
+    ],
+    "bdeIds": [
+      "u-073",
+      "u-066",
+      "u-064",
+      "u-071"
+    ],
+    "bdeNames": [
+      "Aman Akhtar",
+      "Devank",
+      "Karishma Chaudhary",
+      "Swarnim Tyagi"
+    ],
+    "members": [
+      {
+        "id": "u-075",
+        "name": "Tejas Chaturvedi",
+        "role": "BDM",
+        "targetRevenue": 88000,
+        "achievedRevenue": 53000,
+        "email": "tejashchaturvedi@satyasupport.co.in",
+        "phone": "7383123692"
+      },
+      {
+        "id": "u-073",
+        "name": "Aman Akhtar",
+        "role": "BDE",
+        "targetRevenue": 0,
+        "achievedRevenue": 0,
+        "email": "amanakhtar@satyasupport.co.in",
+        "phone": "7486064935"
+      },
+      {
+        "id": "u-066",
+        "name": "Devank",
+        "role": "BDE",
+        "targetRevenue": 80000,
+        "achievedRevenue": 79749,
+        "email": "devanksaini@satyasupport.co.in",
+        "phone": "7600203985"
+      },
+      {
+        "id": "u-064",
+        "name": "Karishma Chaudhary",
+        "role": "BDE",
+        "targetRevenue": 100000,
+        "achievedRevenue": 100297,
+        "email": "karishmachaudhary@satyasupport.co.in",
+        "phone": "7383109408"
+      },
+      {
+        "id": "u-071",
+        "name": "Swarnim Tyagi",
+        "role": "BDE",
+        "targetRevenue": 100000,
+        "achievedRevenue": 78517,
+        "email": "swarnimtyagi@satyasupport.co.in",
+        "phone": "7383154243"
+      }
+    ]
   }
 ];
 
